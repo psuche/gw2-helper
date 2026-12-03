@@ -1,0 +1,6 @@
+# Personal API key - never commit
+apikey.local.js
+*.local.js
+
+# Local editor/preview config
+.claude/

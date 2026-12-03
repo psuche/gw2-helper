@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GW2 Stats Cheat Sheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly field guide for a newer player, short and plain, numbers exact.
+   IDEA: the in-game Hero panel, translated: every fancy name paired with what it really does.
+   PICTURE: the translator board up top, fancy name on the left, plain meaning large on the right.
+   COLOUR and TYPE: Mists plum ground, boon orange accent, condition crimson; Cinzel titles, Alegreya Sans body.
+   LAYOUT: title, search, translator board, then sticky section links over boons, conditions, combos, jargon. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f7f5fa,#17121f);--panel:light-dark(#ffffff,#211a2c);--line:light-dark(#e2dceb,#352b45);
+  --ink:light-dark(#1d1726,#efe9f6);--mute:light-dark(#5f566e,#a99fba);
+  --boon:light-dark(#c8640a,#f39a3d);--cond:light-dark(#b52a3a,#ef5d6c);
+  --hit:light-dark(#c8640a,#f39a3d);--dot:light-dark(#b52a3a,#ef5d6c);--def:light-dark(#3d66a8,#7ea6e8);--sup:light-dark(#18857e,#4cc7bd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}
+h2{font-size:clamp(24px,4vw,32px);margin-bottom:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:clamp(24px,4vw,44px) 0 12px}
+header p{color:var(--mute);margin:8px 0 0;max-width:62ch}
+.lead{color:var(--mute);margin:0 0 16px;max-width:66ch}
+input[type=search]{width:100%;max-width:440px;font:inherit;font-size:16px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin-top:16px;min-height:44px}
+input[type=search]:focus-visible,a:focus-visible{outline:3px solid var(--boon);outline-offset:2px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);margin-top:8px}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:6px 0}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav a:hover{background:var(--panel)}
+section{padding:clamp(26px,4vw,48px) 0 0;scroll-margin-top:60px}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.board{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 20px;padding:14px 20px;border-top:1px solid var(--line);align-items:baseline}
+.row:first-child{border-top:0}
+.fancy{font-family:Cinzel,Georgia,serif;font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px}
+.real{font-size:clamp(19px,2.6vw,23px);font-weight:700;line-height:1.2}
+.real small{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:3px;line-height:1.45}
+.pip{width:12px;height:12px;border-radius:50%;flex:none;background:var(--c)}
+.g-hit{--c:var(--hit)}.g-dot{--c:var(--dot)}.g-def{--c:var(--def)}.g-sup{--c:var(--sup)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:12px}
+.key span{display:flex;align-items:center;gap:6px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+tr:last-child td{border-bottom:0}
+td b{white-space:nowrap}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:12px;color:var(--mute)}
+.ex b{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:0 12px}
+.ring{width:30px;height:30px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;font-family:Cinzel,serif;font-weight:700;font-size:14px;color:var(--c)}
+.card.b{--c:var(--boon)}.card.c{--c:var(--cond)}
+.card h3{margin:0;font-size:18px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3 small{font-size:13px;font-weight:400;color:var(--mute)}
+.card .eff{font-weight:700;color:var(--c)}
+.card p{margin:3px 0 0;color:var(--mute);font-size:15px}
+.note{color:var(--mute);font-size:15px;margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:14px;padding:2px 9px;border-radius:20px;border:1px solid var(--c);color:var(--ink);white-space:nowrap}
+.chip.maj{background:color-mix(in srgb,var(--c) 22%,transparent);font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.mode h3{margin:0 0 4px;font-family:Cinzel,serif;font-size:19px}
+.mode p{margin:0;color:var(--mute)}
+.empty{color:var(--mute);padding:10px 0;display:none}
+footer{color:var(--mute);font-size:14px;padding:36px 0 40px}
+[hidden]{display:none!important}
+@media(max-width:600px){.row{grid-template-columns:1fr;padding:12px 16px}table{font-size:15px}
+  .stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px 3px 8.4em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.9em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>GW2 stats, in plain words</h1>
+    <p>The game gives every number a fancy name. Here is what each one actually does, plus every boon and condition, at level 80.</p>
+    <input type="search" id="q" placeholder="Search, e.g. crit, viper, quickness…" aria-label="Search the cheat sheet">
+  </header>
+</div>
+<nav><div class="wrap scroll">
+  <a href="#stats">Stats</a><a href="#numbers">The maths</a><a href="#boons">Boons</a><a href="#conditions">Conditions</a><a href="#combos">Gear names</a><a href="#jargon">Jargon</a><a href="#modes">Game modes</a>
+</div></nav>
+<main class="wrap">
+  <p class="note" id="none" hidden>Nothing matches that search.</p>
+  <section id="stats">
+    <h2>The translator</h2>
+    <p class="lead">Every stat on your Hero panel is one of these ten things.</p>
+    <div class="board" id="board"></div>
+    <div class="key"><span><i class="pip g-hit"></i>Hit damage</span><span><i class="pip g-dot"></i>Condition damage</span><span><i class="pip g-def"></i>Survival</span><span><i class="pip g-sup"></i>Support</span></div>
+    <p class="empty" id="e-stats">No stat matches.</p>
+  </section>
+
+  <section id="numbers">
+    <h2>The maths</h2>
+    <p class="lead">What the Hero panel's percentages are made of.</p>
+    <table class="stack"><thead><tr><th>Number</th><th>How it's worked out</th><th>Good to know</th></tr></thead><tbody id="derived"></tbody></table>
+    <div class="ex"><b>Worked example:</b> 1,840 Precision gives 5 + 840 ÷ 21 = <b>45% crit chance</b>. Fury adds 25%, making <b>70%</b>. With 1,200 Ferocity, each crit deals 150 + 80 = <b>230%</b> of a normal hit.</div>
+  </section>
+
+  <section id="boons">
+    <h2>Boons</h2>
+    <p class="lead">Good effects on you and your allies: the orange icons in the top row above your skill bar.</p>
+    <div class="cards" id="boonCards"></div>
+    <p class="note"><b>Fury vs Ferocity:</b> Fury raises how <i>often</i> you crit. Ferocity raises how <i>hard</i> crits hit. Ferocity is wasted if you rarely crit, which is why the two go together.</p>
+    <p class="empty" id="e-boons">No boon matches.</p>
+  </section>
+
+  <section id="conditions">
+    <h2>Conditions</h2>
+    <p class="lead">Bad effects on a target: the red icons in the bottom row. Damage conditions hit harder with Condition Damage and last longer with Expertise. Conditions ignore armor, Toughness and Protection.</p>
+    <div class="cards" id="condCards"></div>
+    <p class="empty" id="e-conditions">No condition matches.</p>
+  </section>
+
+  <section id="combos">
+    <h2>Gear names, decoded</h2>
+    <p class="lead">Words like "Berserker's" are just bundles of stats. The <b>filled</b> stats are the big ones on that gear, the outlined ones are smaller. List taken from the GW2 API.</p>
+    <table class="stack"><thead><tr><th>Gear name</th><th>Stats it gives</th></tr></thead><tbody id="comboBody"></tbody></table>
+    <p class="empty" id="e-combos">No gear name matches.</p>
+  </section>
+
+  <section id="jargon">
+    <h2>Jargon from build guides</h2>
+    <table class="stack"><thead><tr><th>Word</th><th>Meaning</th></tr></thead><tbody id="jarBody"></tbody></table>
+    <p class="empty" id="e-jargon">No term matches.</p>
+  </section>
+
+  <section id="modes">
+    <h2>What changes by game mode</h2>
+    <div class="modes">
+      <div class="mode"><h3>Open world and story</h3><p>Anything that kills things and keeps you alive works. Solo, some survival (Vitality, Toughness or self-healing) beats a few % more damage. Celestial is popular because it does a bit of everything.</p></div>
+      <div class="mode"><h3>Fractals</h3><p>Group content. You pick one role (damage, Quickness or Alacrity support, or healer) and gear fully into it. You need Agony Resistance from about scale 20, and around 150 for Tier 4 (scale 76–100).</p></div>
+      <div class="mode"><h3>PvP</h3><p>Your gear is ignored. In the PvP build panel you choose one amulet (a stat bundle), one rune and your sigils, so everyone is equal. Fury gives 20% crit chance here instead of 25%.</p></div>
+    </div>
+  </section>
+  <footer>Numbers checked against the Guild Wars 2 wiki in December 2026. Balance patches can change them.</footer>
+</main>
+<script>
+{
+const STATS=[
+ ['Power','g-hit','Hit harder','Raises the damage of every direct hit. Everyone starts with 1,000.'],
+ ['Precision','g-hit','Crit chance','You start at 5%. Every 21 Precision above 1,000 adds 1%.'],
+ ['Ferocity','g-hit','Crit damage','Crits start at 150% damage. Every 15 Ferocity adds 1%.'],
+ ['Condition Damage','g-dot','Conditions tick harder','Burning, Bleeding, Poison, Torment and Confusion do more damage.'],
+ ['Expertise','g-dot','Your conditions last longer','Every 15 Expertise adds 1% duration, up to +100%. Longer lasting means more ticks.'],
+ ['Concentration','g-sup','Your boons last longer','Every 15 Concentration adds 1% duration, up to +100%. Key for support builds.'],
+ ['Healing Power','g-sup','Heals are stronger','Boosts your heal skill, Regeneration and any healing you give allies.'],
+ ['Toughness','g-def','Take less hit damage','Adds to Armor. It doesn\'t reduce condition damage. Bosses tend to attack the toughest player.'],
+ ['Vitality','g-def','More health','1 Vitality = 10 health.'],
+ ['Agony Resistance','g-def','Fractals-only shield','Cuts Agony damage in Fractals. It comes from Agony Infusions in Ascended gear.'],
+];
+const DERIVED=[
+ ['Critical Chance','5% + (Precision − 1,000) ÷ 21','Capped at 100%, so anything above is wasted. Fury adds 25% in PvE and 20% in PvP/WvW.'],
+ ['Critical Damage','150% + Ferocity ÷ 15','How much of a normal hit a crit deals.'],
+ ['Condition Duration','Expertise ÷ 15, plus rune %','Capped at 100%.'],
+ ['Boon Duration','Concentration ÷ 15, plus rune %','Capped at 100%.'],
+ ['Health','Profession base + Vitality × 10','Base: Warrior and Necromancer 9,212 · Engineer, Ranger, Mesmer and Revenant 5,922 · Elementalist, Guardian and Thief 1,645.'],
+ ['Armor','Toughness + gear Defense','Heavy armor (Warrior, Guardian, Revenant) has the most Defense, light armor (Elementalist, Mesmer, Necromancer) the least.'],
+];
+const BOONS=[
+ ['Might','+30 Power and +30 Condition Damage per stack','Stacks up to 25 times (+750 of each). The biggest damage boon.'],
+ ['Fury','+25% crit chance (PvE) · +20% (PvP/WvW)','More crits means your Ferocity gets used more often.'],
+ ['Quickness','Skills and actions 50% faster','Attacks, casts, revives: everything animates faster.'],
+ ['Alacrity','Cooldowns recharge 25% faster','Skills come back in 80% of the normal time.'],
+ ['Protection','33% less damage from hits','Doesn\'t reduce condition damage.'],
+ ['Resolution','33% less condition damage','The condition version of Protection.'],
+ ['Regeneration','Heals every second','130 + 12.5% of Healing Power per second.'],
+ ['Vigor','+50% endurance regeneration','More dodges.'],
+ ['Swiftness','+33% movement speed','For travelling and kiting.'],
+ ['Stability','Immune to crowd control','No knockdowns, pushes, pulls, launches, stuns, dazes, fears or taunts. Each stack absorbs one.'],
+ ['Aegis','Blocks the next attack','One free block.'],
+ ['Resistance','Control conditions do nothing','Chill, cripple, immobilize, fear, slow, weakness and the like are ignored while it lasts.'],
+];
+const CONDS=[
+ ['Burning','Damage every second','Hits hard per stack. Stacks in intensity.','damage'],
+ ['Bleeding','Damage every second','Weaker per stack, but stacks very high.','damage'],
+ ['Poison','Damage every second, −33% healing','Also cuts how much the target can heal.','damage'],
+ ['Torment','Damage every second','Extra damage if the target stands still.','damage'],
+ ['Confusion','Damage when the target uses a skill','Punishes enemies that keep attacking.','damage'],
+ ['Vulnerability','+1% damage taken per stack','Up to 25 stacks. Boosts both hit and condition damage on the target.','debuff'],
+ ['Weakness','Half of all hits deal 50% damage','Also halves endurance regeneration.','control'],
+ ['Chilled','−66% movement, −66% recharge speed','The opposite of Swiftness plus Alacrity.','control'],
+ ['Crippled','−50% movement speed','','control'],
+ ['Immobilized','Can\'t move','Skills still work.','control'],
+ ['Slow','Skills and actions slower','The opposite of Quickness.','control'],
+ ['Blinded','Next attack misses','','control'],
+ ['Fear','Runs away, can\'t act','Counts as crowd control against a breakbar.','control'],
+ ['Taunt','Forced to attack the taunter','Counts as crowd control.','control'],
+];
+const COMBOS=[["Apostate's",[["Condition Damage"],["Toughness","Healing Power"]]],["Apothecary's",[["Healing Power"],["Toughness","Condition Damage"]]],["Assassin's",[["Precision"],["Power","Ferocity"]]],["Berserker's",[["Power"],["Precision","Ferocity"]]],["Bringer's",[["Expertise"],["Precision","Vitality"]]],["Captain's",[["Precision"],["Power","Toughness"]]],["Carrion",[["Condition Damage"],["Power","Vitality"]]],["Cavalier's",[["Toughness"],["Power","Ferocity"]]],["Celestial",[["Power","Precision","Toughness","Vitality","Ferocity","Healing Power","Condition Damage","Concentration","Expertise"],[]]],["Cleric's",[["Healing Power"],["Power","Toughness"]]],["Commander's",[["Power","Precision"],["Toughness","Concentration"]]],["Crusader",[["Power","Toughness"],["Ferocity","Healing Power"]]],["Demolisher's",[["Power","Precision"],["Toughness","Ferocity"]]],["Dire",[["Condition Damage"],["Toughness","Vitality"]]],["Diviner's",[["Power","Concentration"],["Precision","Ferocity"]]],["Dragon's",[["Power","Ferocity"],["Precision","Vitality"]]],["Forsaken",[["Power"],["Toughness","Healing Power"]]],["Giver's",[["Toughness"],["Healing Power","Concentration"]]],["Grieving",[["Power","Condition Damage"],["Precision","Ferocity"]]],["Harrier's",[["Power"],["Healing Power","Concentration"]]],["Knight's",[["Toughness"],["Power","Precision"]]],["Magi's",[["Healing Power"],["Precision","Vitality"]]],["Marauder",[["Power","Precision"],["Vitality","Ferocity"]]],["Marshal's",[["Power","Healing Power"],["Precision","Condition Damage"]]],["Minstrel's",[["Toughness","Healing Power"],["Vitality","Concentration"]]],["Nomad's",[["Toughness"],["Vitality","Healing Power"]]],["Plaguedoctor's",[["Vitality","Condition Damage"],["Healing Power","Concentration"]]],["Rabid",[["Condition Damage"],["Precision","Toughness"]]],["Rampager's",[["Precision"],["Power","Condition Damage"]]],["Ritualist's",[["Vitality","Condition Damage"],["Concentration","Expertise"]]],["Sentinel's",[["Vitality"],["Power","Toughness"]]],["Seraph",[["Precision","Condition Damage"],["Healing Power","Concentration"]]],["Settler's",[["Toughness"],["Healing Power","Condition Damage"]]],["Shaman's",[["Vitality"],["Healing Power","Condition Damage"]]],["Sinister",[["Condition Damage"],["Power","Precision"]]],["Soldier's",[["Power"],["Toughness","Vitality"]]],["Trailblazer's",[["Toughness","Condition Damage"],["Vitality","Expertise"]]],["Valkyrie",[["Power"],["Vitality","Ferocity"]]],["Vigilant",[["Power","Toughness"],["Concentration","Expertise"]]],["Viper's",[["Power","Condition Damage"],["Precision","Expertise"]]],["Wanderer's",[["Power","Vitality"],["Toughness","Concentration"]]],["Zealot's",[["Power"],["Precision","Healing Power"]]]];
+const JARGON=[
+ ['Power build','Damage comes from direct hits and crits. Gear: Berserker\'s, Assassin\'s, Dragon\'s, Marauder.'],
+ ['Condi build','Damage comes from conditions ticking. Gear: Viper\'s, Sinister, Grieving, Rabid, Dire, Trailblazer\'s.'],
+ ['Hybrid','A build that uses both hit and condition damage. Celestial, Viper\'s and Grieving are common hybrid gear.'],
+ ['DPS','Damage per second.'],
+ ['Quick-DPS / Alac-DPS','A damage build that also keeps Quickness or Alacrity on the group. It needs some Concentration.'],
+ ['Healer','A support build built on Healing Power and boons. Gear: Harrier\'s, Minstrel\'s, Plaguedoctor\'s.'],
+ ['Uptime','The share of a fight a boon stays active. "100% quickness uptime" means it never drops.'],
+ ['CC / breakbar','Crowd control. A boss\'s blue bar breaks when the group lands enough stuns, knockdowns, fears and so on.'],
+ ['Cleanse','Removing conditions from yourself or allies.'],
+ ['Strip / corrupt','Removing an enemy\'s boons, or turning them into conditions.'],
+ ['Zerk / glass cannon','Full Berserker\'s gear: all damage, no defense.'],
+ ['Exotic / Ascended / Legendary','Gear tiers. Exotic (orange) is the practical target. Ascended (pink) has ~5–10% more stats plus infusion slots. Legendary (purple) has Ascended stats that you can swap freely.'],
+ ['Rune','Goes in armor. Bonuses unlock with each matching piece, with the full effect at 6 of 6.'],
+ ['Sigil','Goes in weapons: one per one-handed weapon, two per two-hander. Only works on the weapon set you\'re holding.'],
+ ['Relic','A separate slot with one strong effect, usually triggered by your elite skill.'],
+ ['Infusion','Slots in Ascended gear. Agony Infusions give Agony Resistance for Fractals.'],
+];
+const G={Power:'g-hit',Precision:'g-hit',Ferocity:'g-hit','Condition Damage':'g-dot',Expertise:'g-dot',Toughness:'g-def',Vitality:'g-def','Healing Power':'g-sup',Concentration:'g-sup'};
+const $=id=>document.getElementById(id);
+$('board').innerHTML=STATS.map(s=>`<div class="row" data-t="${(s.join(' ')).toLowerCase()}"><div class="fancy"><i class="pip ${s[1]}"></i>${s[0]}</div><div class="real">${s[2]}<small>${s[3]}</small></div></div>`).join('');
+$('derived').innerHTML=DERIVED.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const card=(x,cls,tag)=>`<div class="card ${cls}" data-t="${x.join(' ').toLowerCase()}"><div class="ring">${x[0][0]}</div><div><h3>${x[0]}${tag?`<small>${tag}</small>`:''}</h3><div class="eff">${x[1]}</div>${x[2]?`<p>${x[2]}</p>`:''}</div></div>`;
+$('boonCards').innerHTML=BOONS.map(b=>card(b,'b')).join('');
+$('condCards').innerHTML=CONDS.map(c=>card(c,'c',c[3])).join('');
+const chip=(s,maj)=>`<span class="chip ${G[s]||''}${maj?' maj':''}" style="border-color:var(--c)">${s}</span>`;
+$('comboBody').innerHTML=COMBOS.map(([n,[maj,min]])=>`<tr data-t="${(n+' '+maj.join(' ')+' '+min.join(' ')).toLowerCase()}"><td><b>${n}</b></td><td><div class="chips">${maj.map(s=>chip(s,1)).join('')}${min.map(s=>chip(s,0)).join('')}</div></td></tr>`).join('');
+$('jarBody').innerHTML=JARGON.map(j=>`<tr data-t="${j.join(' ').toLowerCase()}"><td><b>${j[0]}</b></td><td>${j[1]}</td></tr>`).join('');
+const groups=[['stats','#board .row'],['boons','#boonCards .card'],['conditions','#condCards .card'],['combos','#comboBody tr'],['jargon','#jarBody tr']];
+$('q').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();
+  let total=0;
+  for(const [id,sel] of groups){let n=0;for(const el of document.querySelectorAll(sel)){const hit=!q||el.dataset.t.includes(q);el.hidden=!hit;if(hit)n++;}$(id).hidden=!!q&&!n;total+=n;}
+  for(const id of ['numbers','modes']) $(id).hidden=!!q;
+  $('none').hidden=!!total;
+});
+}
+</script>
+</body>
+</html>

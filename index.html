@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GW2 Build Helper</title>
+<style>
+:root{
+  --bg:#14161b; --panel:#1d2027; --panel2:#252932; --line:#333845; --text:#e6e8ee; --muted:#9aa1b1;
+  --accent:#e0b24f; --good:#5cc98a; --warn:#f0a04b; --bad:#ef6b6b; --info:#6aa8f0;
+  --power:#ef8a5a; --condi:#b58cf0; --tank:#6aa8f0; --support:#5cc98a;
+  --r-basic:#cfcfcf; --r-fine:#62a4da; --r-masterwork:#1a9306; --r-rare:#fcd00b; --r-exotic:#ffa405; --r-ascended:#fb3e8d; --r-legendary:#a02ef7;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f3f4f7; --panel:#ffffff; --panel2:#f0f2f6; --line:#d9dce4; --text:#1b1e25; --muted:#5d6475; --accent:#a8740a;
+    --r-basic:#555; --r-rare:#b39200; --r-exotic:#d07f00; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;color:var(--accent)}
+nav button{background:none;border:1px solid transparent;color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
+nav button.on{color:var(--text);border-color:var(--line);background:var(--panel2)}
+.keybox{margin-left:auto;display:flex;gap:6px;align-items:center}
+.keybox input{width:260px;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:5px 8px;border-radius:6px}
+button.btn{background:var(--accent);color:#1b1e25;border:0;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600}
+button.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:5px 10px;border-radius:6px;cursor:pointer}
+main{padding:16px 20px;max-width:1500px;margin:0 auto}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:16px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}.keybox{margin-left:0;width:100%}.keybox input{flex:1;width:auto}}
+.charlist{display:flex;flex-direction:column;gap:4px}
+.charlist button{display:flex;justify-content:space-between;gap:8px;text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:8px;cursor:pointer;font:inherit}
+.charlist button.on{border-color:var(--accent)}
+.charlist small{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.panel h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.panel h2 .sub{font-weight:400;color:var(--muted);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:1150px){.grid2{grid-template-columns:1fr}}
+.controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:12px}
+.controls label{color:var(--muted);font-size:12.5px;display:flex;gap:6px;align-items:center}
+select{background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:5px 8px;border-radius:6px;font:inherit}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{background:var(--panel2);border:0;color:var(--muted);padding:5px 10px;cursor:pointer;font:inherit}
+.seg button.on{background:var(--accent);color:#1b1e25;font-weight:600}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plain{color:var(--muted);font-size:12.5px}
+.big{font-weight:600}
+.bar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-top:4px}
+.bar>i{display:block;height:100%;background:var(--accent)}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);color:var(--muted);margin-left:4px}
+.lean{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:6px 0 4px}
+.lean i{display:block;height:100%}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.finding{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.finding:last-child{border-bottom:0}
+.finding .dot{flex:0 0 10px;height:10px;border-radius:50%;margin-top:5px}
+.finding.good .dot{background:var(--good)} .finding.warn .dot{background:var(--warn)} .finding.bad .dot{background:var(--bad)} .finding.info .dot{background:var(--info)}
+.finding p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.spec{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.spec:last-child{border-bottom:0}
+.spec img.sp{width:44px;height:44px;border-radius:8px}
+.trait{display:flex;gap:8px;margin:6px 0}
+.trait img{width:28px;height:28px;border-radius:4px;flex:0 0 28px}
+.trait .d{font-size:12.5px;color:var(--muted)}
+.skills{display:flex;gap:10px;flex-wrap:wrap}
+.skill{width:calc(20% - 8px);min-width:150px;background:var(--panel2);border-radius:8px;padding:8px}
+.skill img{width:36px;height:36px;border-radius:4px;float:left;margin:0 8px 4px 0}
+.skill .k{font-size:11px;color:var(--muted);text-transform:uppercase}
+.skill .d{clear:both;font-size:12px;color:var(--muted)}
+.gear td img{width:26px;height:26px;border-radius:3px;vertical-align:middle;margin-right:6px}
+.r-Basic{color:var(--r-basic)} .r-Fine{color:var(--r-fine)} .r-Masterwork{color:var(--r-masterwork)} .r-Rare{color:var(--r-rare)} .r-Exotic{color:var(--r-exotic)} .r-Ascended{color:var(--r-ascended)} .r-Legendary{color:var(--r-legendary)}
+.muted{color:var(--muted)}
+.banner{background:var(--panel2);border-left:3px solid var(--info);padding:10px 12px;border-radius:6px;margin-bottom:12px;font-size:13px}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.cs h2{font-size:17px;margin:22px 0 8px;color:var(--accent)}
+.cs h2:first-child{margin-top:0}
+.cs .lead{color:var(--muted);margin:0 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.card h3{margin:0 0 4px;font-size:14px;display:flex;justify-content:space-between;gap:8px}
+.card h3 small{font-weight:400;color:var(--muted)}
+.card .real{font-weight:600}
+.card p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.card.boon{border-left:3px solid var(--good)} .card.cond{border-left:3px solid var(--bad)} .card.stat{border-left:3px solid var(--accent)}
+.search{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:6px 10px;border-radius:6px;width:280px;margin-bottom:8px}
+.combo td:first-child{font-weight:600;white-space:nowrap}
+.maj{color:var(--text)} .min{color:var(--muted)}
+.spinner{color:var(--muted);padding:30px;text-align:center}
+.err{color:var(--bad)}
+a{color:var(--info)}
+</style>
+<!-- Optional: a local file that sets window.GW2_API_KEY so you don't have to paste the key. Never share or commit it. -->
+<script src="apikey.local.js" onerror="void 0"></script>
+</head>
+<body>
+<header>
+  <h1>GW2 Build Helper</h1>
+  <nav>
+    <button data-tab="builds" class="on">My Builds</button>
+    <button data-tab="cheat">Cheat Sheet</button>
+  </nav>
+  <div class="keybox">
+    <input id="key" type="password" placeholder="Paste GW2 API key (account, characters, builds, inventories)" autocomplete="off">
+    <button class="btn" id="load">Load</button>
+  </div>
+</header>
+<main>
+  <section id="tab-builds">
+    <div class="empty" id="builds-empty">Paste your API key above and press <b>Load</b>.<br><span class="plain">Make one at account.arena.net → Applications. It only needs: account, characters, builds, inventories.</span></div>
+    <div class="layout" id="builds-ui" hidden>
+      <aside><div class="charlist" id="charlist"></div></aside>
+      <div id="charview"></div>
+    </div>
+  </section>
+  <section id="tab-cheat" class="cs" hidden></section>
+</main>
+
+<script>
+/* ===================== constants ===================== */
+const API = 'https://api.guildwars2.com/v2/';
+const NAME = { Power:'Power', Precision:'Precision', Toughness:'Toughness', Vitality:'Vitality', CritDamage:'Ferocity',
+  ConditionDamage:'Condition Damage', ConditionDuration:'Expertise', Healing:'Healing Power', BoonDuration:'Concentration', AgonyResistance:'Agony Resistance' };
+const TEXT2KEY = { 'power':'Power','precision':'Precision','toughness':'Toughness','vitality':'Vitality','ferocity':'CritDamage',
+  'condition damage':'ConditionDamage','expertise':'ConditionDuration','healing power':'Healing','healing':'Healing','concentration':'BoonDuration' };
+const BASE_HP = { Warrior:9212, Necromancer:9212, Engineer:5922, Ranger:5922, Mesmer:5922, Revenant:5922, Elementalist:1645, Guardian:1645, Thief:1645 };
+const PROF_COLOR = { Guardian:'#72C1D9', Revenant:'#D16E5A', Warrior:'#FFD166', Engineer:'#D09C59', Ranger:'#8CDC82', Thief:'#C08F95', Elementalist:'#F68A87', Mesmer:'#B679D5', Necromancer:'#52A76F' };
+const GEAR_SLOTS = ['Helm','Shoulders','Coat','Gloves','Leggings','Boots','Backpack','Amulet','Accessory1','Accessory2','Ring1','Ring2','Relic'];
+const SLOT_LABEL = { Helm:'Head', Shoulders:'Shoulders', Coat:'Chest', Gloves:'Hands', Leggings:'Legs', Boots:'Feet', Backpack:'Back', Amulet:'Amulet', Accessory1:'Accessory 1', Accessory2:'Accessory 2', Ring1:'Ring 1', Ring2:'Ring 2', Relic:'Relic', WeaponA1:'Weapon A (main)', WeaponA2:'Weapon A (off)', WeaponB1:'Weapon B (main)', WeaponB2:'Weapon B (off)' };
+const TWO_HANDED = ['Greatsword','Hammer','LongBow','Rifle','ShortBow','Staff','Spear','Harpoon','Speargun','Trident'];
+const RARITY_ORDER = ['Junk','Basic','Fine','Masterwork','Rare','Exotic','Ascended','Legendary'];
+const CONDI_WORDS = /\b(burning|bleeding|bleed|torment|poison|confusion|condition damage|condition duration|expertise)\b/gi;
+const POWER_WORDS = /\b(critical|ferocity|precision|strike damage|power|fury|vulnerability)\b/gi;
+const SUPPORT_WORDS = /\b(allies|ally|boon duration|concentration|quickness|alacrity|healing|heal|regeneration|protection|stability|aegis|barrier)\b/gi;
+
+/* ===================== state ===================== */
+const S = { key:'', chars:[], items:{}, stats:{}, specs:{}, traits:{}, skills:{}, pets:{}, legends:{}, sel:null, buildTab:null, eqTab:null, weaponSet:'A', mode:'pve' };
+try { S.mode = localStorage.getItem('gw2h.mode') || 'pve'; } catch(e) {}
+
+/* ===================== helpers ===================== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const clean = s => esc(String(s ?? '').replace(/<c=[^>]*>|<\/c>|<br>/g, ' ').replace(/\s+/g,' ').trim());
+const fmt = (n, d=0) => Number(n).toLocaleString(undefined, { maximumFractionDigits:d, minimumFractionDigits:d });
+async function api(path, params = {}, auth = false) {
+  const q = new URLSearchParams({ lang:'en', v:'latest', ...params });
+  if (auth) q.set('access_token', S.key);
+  const r = await fetch(API + path + '?' + q);
+  if (!r.ok) { let m = r.status; try { m = (await r.json()).text || m; } catch(e){} throw new Error(path + ': ' + m); }
+  return r.json();
+}
+async function many(path, ids, into) {
+  ids = [...new Set(ids.filter(i => i !== null && i !== undefined && i !== 0 && !(i in into)))];
+  for (let i = 0; i < ids.length; i += 180) {
+    try { (await api(path, { ids: ids.slice(i, i + 180).join(',') })).forEach(o => into[o.id] = o); }
+    catch (e) { if (!String(e.message).includes('no valid id')) console.warn(e); }
+  }
+}
+
+/* ===================== loading ===================== */
+async function load() {
+  S.key = $('#key').value.trim();
+  if (!S.key) return;
+  try { localStorage.setItem('gw2h.key', S.key); } catch(e) {}
+  $('#builds-empty').hidden = false; $('#builds-ui').hidden = true;
+  $('#builds-empty').innerHTML = '<div class="spinner">Loading your characters…</div>';
+  try {
+    const tok = await api('tokeninfo', {}, true);
+    const need = ['account','characters','builds','inventories'].filter(p => !tok.permissions.includes(p));
+    S.chars = await api('characters', { ids:'all' }, true);
+    S.chars.sort((a,b) => b.age - a.age);
+    const items=[], stats=[], specs=[], traits=[], skills=[], pets=[], legends=[];
+    for (const c of S.chars) {
+      for (const e of [...(c.equipment||[]), ...(c.equipment_tabs||[]).flatMap(t => t.equipment)]) {
+        items.push(e.id, ...(e.upgrades||[]), ...(e.infusions||[]));
+        if (e.stats) stats.push(e.stats.id);
+      }
+      for (const bt of c.build_tabs || []) {
+        const b = bt.build;
+        for (const sp of b.specializations) if (sp.id) { specs.push(sp.id); traits.push(...sp.traits.filter(Boolean)); }
+        skills.push(b.skills.heal, b.skills.elite, ...b.skills.utilities);
+        if (b.pets) pets.push(...b.pets.terrestrial);
+        if (b.legends) legends.push(...b.legends.filter(Boolean));
+      }
+    }
+    await many('items', items, S.items);
+    for (const it of Object.values(S.items)) { const s = it.details?.infix_upgrade?.id; if (s) stats.push(s); }
+    await Promise.all([ many('itemstats', stats, S.stats), many('specializations', specs, S.specs), many('pets', pets, S.pets) ]);
+    for (const sp of Object.values(S.specs)) traits.push(...sp.minor_traits);
+    await many('traits', traits, S.traits);
+    for (const id of [...new Set(legends)]) { try { S.legends[id] = await api('legends/' + id); skills.push(S.legends[id].swap); } catch(e) {} }
+    await many('skills', skills, S.skills);
+    $('#builds-empty').hidden = true; $('#builds-ui').hidden = false;
+    if (need.length) $('#charview').insertAdjacentHTML('beforebegin', `<div class="banner">This key is missing: ${need.join(', ')}. Some panels may be empty.</div>`);
+    renderCharList(); selectChar(S.chars[0].name);
+  } catch (e) {
+    $('#builds-empty').innerHTML = `<div class="err">Could not load: ${esc(e.message)}</div><div class="plain">Check the key and that it has the account, characters, builds and inventories permissions.</div>`;
+  }
+}
+
+/* ===================== character list ===================== */
+function renderCharList() {
+  $('#charlist').innerHTML = S.chars.map(c => `<button data-c="${esc(c.name)}"><span><span style="color:${PROF_COLOR[c.profession]}">●</span> ${esc(c.name)}<br><small>${c.profession}${eliteName(c) ? ' · ' + eliteName(c) : ''}</small></span><small>${Math.round(c.age/3600)}h</small></button>`).join('');
+  $('#charlist').onclick = e => { const b = e.target.closest('button'); if (b) selectChar(b.dataset.c); };
+}
+function eliteName(c) {
+  const bt = (c.build_tabs || []).find(t => t.is_active); if (!bt) return '';
+  const sp = S.specs[bt.build.specializations[2]?.id]; return sp?.elite ? sp.name : '';
+}
+function selectChar(name) {
+  const c = S.chars.find(x => x.name === name); S.sel = c;
+  S.buildTab = c.active_build_tab; S.eqTab = c.active_equipment_tab; S.weaponSet = 'A';
+  document.querySelectorAll('#charlist button').forEach(b => b.classList.toggle('on', b.dataset.c === name));
+  renderChar();
+}
+
+/* ===================== stats engine ===================== */
+function equippedFor(c, tabNo) {
+  const tab = (c.equipment_tabs || []).find(t => t.tab === tabNo);
+  const list = tab ? tab.equipment : (c.equipment || []);
+  // legendary-armory pieces sometimes carry their stats only in c.equipment
+  // some slots (e.g. Relic) live only in c.equipment, outside the tabs
+  const extra = (c.equipment || []).filter(x => x.slot && GEAR_SLOTS.concat(['WeaponA1','WeaponA2','WeaponB1','WeaponB2']).includes(x.slot)
+    && !list.some(y => y.slot === x.slot) && (!x.tabs || x.tabs.includes(tabNo)));
+  return list.concat(extra).map(e => {
+    if (e.stats) return e;
+    const twin = (c.equipment || []).find(x => x.id === e.id && x.stats && (!x.slot || x.slot === e.slot));
+    return twin ? { ...e, stats: twin.stats } : e;
+  });
+}
+function statsOf(e) {
+  if (e.stats?.attributes) return { name: S.stats[e.stats.id]?.name, attrs: e.stats.attributes };
+  const inf = S.items[e.id]?.details?.infix_upgrade;
+  if (inf) return { name: S.stats[inf.id]?.name, attrs: Object.fromEntries(inf.attributes.map(a => [a.attribute, a.modifier])) };
+  return { name: null, attrs: {} };
+}
+function computeStats(c, eq, set) {
+  const a = { Power:1000, Precision:1000, Toughness:1000, Vitality:1000, CritDamage:0, ConditionDamage:0, ConditionDuration:0, Healing:0, BoonDuration:0, AgonyResistance:0 };
+  const extra = { condiDurPct:0, boonDurPct:0, defense:0, runes:{}, notes:[] };
+  const active = e => GEAR_SLOTS.includes(e.slot) || e.slot === 'Weapon' + set + '1' || e.slot === 'Weapon' + set + '2';
+  const add = (attrs) => { for (const [k,v] of Object.entries(attrs)) if (k in a) a[k] += v; };
+  for (const e of eq.filter(active)) {
+    const it = S.items[e.id]; if (!it) continue;
+    add(statsOf(e).attrs);
+    if (it.details?.defense) extra.defense += it.details.defense;
+    for (const u of e.upgrades || []) {
+      const up = S.items[u]; if (!up) continue;
+      if (up.details?.type === 'Rune') extra.runes[u] = (extra.runes[u] || 0) + 1;
+      else if (up.details?.infix_upgrade?.attributes) add(Object.fromEntries(up.details.infix_upgrade.attributes.map(x => [x.attribute, x.modifier])));
+    }
+    for (const u of e.infusions || []) {
+      const up = S.items[u]; if (up?.details?.infix_upgrade?.attributes) add(Object.fromEntries(up.details.infix_upgrade.attributes.map(x => [x.attribute, x.modifier])));
+    }
+  }
+  // rune set bonuses: parse "+25 Power", "+10% Condition Duration", "+15 to All Stats"
+  for (const [id, n] of Object.entries(extra.runes)) {
+    for (const line of (S.items[id].details.bonuses || []).slice(0, n)) {
+      const t = line.replace(/<[^>]+>/g, '');
+      let m;
+      if ((m = t.match(/^\+(\d+)\s+(?:to\s+)?all (?:stats|attributes)/i))) { for (const k of ['Power','Precision','Toughness','Vitality','CritDamage','ConditionDamage','Healing']) a[k] += +m[1]; continue; }
+      if ((m = t.match(/^\+(\d+)%\s+condition duration/i))) { extra.condiDurPct += +m[1]; continue; }
+      if ((m = t.match(/^\+(\d+)%\s+boon duration/i))) { extra.boonDurPct += +m[1]; continue; }
+      if ((m = t.match(/^\+(\d+)\s+([a-z ]+?)\s*$/i)) && TEXT2KEY[m[2].toLowerCase()]) a[TEXT2KEY[m[2].toLowerCase()]] += +m[1];
+    }
+  }
+  return { a, extra };
+}
+function derive(c, s, mode) {
+  const { a, extra } = s;
+  const fury = mode === 'pve' ? 25 : 20;
+  const crit = 5 + (a.Precision - 1000) / 21;
+  const critDmg = 150 + a.CritDamage / 15;
+  const avg = (cc) => 1 + Math.min(Math.max(cc,0),100)/100 * (critDmg/100 - 1);
+  return {
+    crit, critFury: crit + fury, fury, critDmg,
+    avgHit: avg(crit), avgHitFury: avg(crit + fury),
+    condiDur: a.ConditionDuration / 15 + extra.condiDurPct,
+    boonDur: a.BoonDuration / 15 + extra.boonDurPct,
+    hp: (BASE_HP[c.profession] || 5922) + a.Vitality * 10,
+    armor: a.Toughness + extra.defense,
+  };
+}
+function leanOf(a) {
+  const p = Math.max(0, a.Power - 1000) + Math.max(0, a.Precision - 1000) + a.CritDamage;
+  const cd = a.ConditionDamage + a.ConditionDuration;
+  const t = Math.max(0, a.Toughness - 1000) + Math.max(0, a.Vitality - 1000);
+  const sup = a.Healing + a.BoonDuration;
+  const tot = p + cd + t + sup || 1;
+  return { power: p/tot, condi: cd/tot, tank: t/tot, support: sup/tot };
+}
+function textLean(texts) {
+  const s = texts.join(' ');
+  return { condi: (s.match(CONDI_WORDS)||[]).length, power: (s.match(POWER_WORDS)||[]).length, support: (s.match(SUPPORT_WORDS)||[]).length };
+}
+const topOf = o => Object.entries(o).sort((x,y) => y[1]-x[1])[0];
+
+/* ===================== build check ===================== */
+function findings(c, eq, s, d, build, mode) {
+  const out = []; const F = (lvl, title, body) => out.push({ lvl, title, body });
+  const a = s.a, lean = leanOf(a);
+  const gear = eq.filter(e => GEAR_SLOTS.concat(['WeaponA1','WeaponA2','WeaponB1','WeaponB2']).includes(e.slot) && e.slot !== 'Relic');
+  const traitTexts = build.specializations.flatMap(sp => sp.traits.filter(Boolean).map(t => (S.traits[t]?.name||'') + ' ' + (S.traits[t]?.description||'')));
+  const tl = textLean(traitTexts);
+
+  if (mode === 'pvp') {
+    F('info', 'In PvP your gear is ignored', 'Structured PvP replaces all gear stats with the amulet, rune and sigils you pick in the PvP Build panel (the API cannot read those). Judge this build by its traits and skills, not the numbers on this page.');
+  }
+
+  // gear quality
+  const missing = GEAR_SLOTS.filter(sl => sl !== 'Relic' && !eq.some(e => e.slot === sl));
+  if (missing.length) F('bad', `${missing.length} empty gear slot${missing.length>1?'s':''}`, `Nothing equipped in: ${missing.map(m => SLOT_LABEL[m]).join(', ')}. Every empty slot is lost stats.`);
+  const low = gear.filter(e => RARITY_ORDER.indexOf(S.items[e.id]?.rarity) < RARITY_ORDER.indexOf('Exotic'));
+  if (low.length) F(mode==='pvp'?'info':'warn', `${low.length} piece${low.length>1?'s are':' is'} below Exotic`, `Exotic (orange) gear gives far more stats than Basic/Masterwork/Rare. ${low.map(e => esc(S.items[e.id]?.name)).slice(0,6).join(', ')}${low.length>6?'…':''}. Cheap exotics from the Trading Post or karma vendors are the biggest upgrade you can make.`);
+  else if (gear.length) F('good', 'All gear is Exotic or better', 'Good baseline. Ascended adds ~5–10% more stats plus infusion slots (needed for Fractals).');
+
+  // stat focus vs trait focus
+  const gl = topOf(lean), tlTop = topOf(tl);
+  const leanName = { power:'Power (direct hits & crits)', condi:'Condition (damage over time)', tank:'Defensive', support:'Support (healing/boons)' };
+  if (gear.length && mode !== 'pvp') {
+    if (lean.power > .25 && lean.condi > .25) F('warn', 'Gear is split between Power and Condition', `About ${Math.round(lean.power*100)}% of your stat points go to power stats and ${Math.round(lean.condi*100)}% to condition stats. Most builds do one or the other; mixing means both halves are weaker. (Celestial and Viper's are deliberate hybrids, but only some builds use them well.)`);
+    if (tlTop[1] >= 3 && tlTop[0] !== gl[0] && !(tlTop[0]==='power' && gl[0]==='tank') && (tlTop[0] === 'condi' || tlTop[0] === 'power'))
+      F('warn', `Traits lean ${tlTop[0] === 'condi' ? 'Condition' : 'Power'}, gear leans ${leanName[gl[0]].split(' (')[0]}`, `Your chosen traits mention ${tlTop[0]==='condi'?'conditions (burning, bleeding, torment…)':'crits/power'} ${tlTop[1]} times, but the biggest share of your gear stats is ${leanName[gl[0]]}. Gear should feed what your traits do. Rough hint only: read the trait text below to confirm.`);
+  }
+
+  // runes
+  const runeIds = Object.keys(s.extra.runes);
+  if (mode !== 'pvp') {
+    if (runeIds.length > 1) F('warn', 'Mixed runes', `You have ${runeIds.map(r => s.extra.runes[r] + '× ' + esc(S.items[r].name)).join(', ')}. Rune bonuses unlock per piece of the SAME rune (6 pieces = full set, and the 6th bonus is usually the strongest).`);
+    else if (runeIds.length === 1 && s.extra.runes[runeIds[0]] < 6) F('info', `Only ${s.extra.runes[runeIds[0]]}/6 ${esc(S.items[runeIds[0]].name)}`, 'The last bonus needs all 6 armor pieces to share the rune.');
+    else if (!runeIds.length && gear.length) F('warn', 'No runes', 'Runes go in armor pieces and add big bonuses at 6/6. Empty rune slots are free stats left on the table.');
+    for (const r of runeIds) {
+      const b = (S.items[r].details.bonuses || []).join(' ');
+      const rl = textLean([b]); const rt = topOf(rl);
+      if (rt[1] >= 2 && (rt[0] === 'condi' || rt[0] === 'power') && ((rt[0] === 'power' && lean.condi > lean.power + .15) || (rt[0] === 'condi' && lean.power > lean.condi + .15)))
+        F('warn', `${esc(S.items[r].name)} doesn't match your gear`, `This rune boosts ${rt[0]==='power'?'Power/crit':'Condition'} damage, but your gear leans ${rt[0]==='power'?'Condition':'Power'}.`);
+    }
+  }
+
+  // sigils
+  if (mode !== 'pvp') for (const sl of ['A','B']) {
+    const ws = eq.filter(e => e.slot === 'Weapon'+sl+'1' || e.slot === 'Weapon'+sl+'2');
+    for (const w of ws) {
+      const it = S.items[w.id]; if (!it || RARITY_ORDER.indexOf(it.rarity) < RARITY_ORDER.indexOf('Exotic')) continue;
+      const want = TWO_HANDED.includes(it.details?.type) ? 2 : 1;
+      const have = (w.upgrades || []).length;
+      if (have < want) F('warn', `${esc(it.name)} has ${want-have} empty sigil slot${want-have>1?'s':''}`, 'Sigils are cheap and add a lot: e.g. Force (+5% strike damage) for power, Bursting/Malice for condition.');
+    }
+  }
+
+  // caps
+  if (mode !== 'pvp') {
+    if (d.critFury > 105) F('info', `Crit chance with Fury is ${fmt(d.critFury)}%`, `Anything over 100% is wasted. You could trade ~${fmt((d.critFury-100)*21)} Precision for Ferocity or Power. (Only if you have Fury most of the time.)`);
+    else if (lean.power > .5 && d.critFury < 60) F('info', `Crit chance is low for a power build (${fmt(d.crit)}%, ${fmt(d.critFury)}% with Fury)`, 'Power builds want a high crit chance so Ferocity (crit damage) actually triggers. Precision and Fury raise it.');
+    if (d.condiDur > 100) F('info', 'Condition Duration over 100%', 'It is capped at 100%; the extra Expertise does nothing.');
+    if (d.boonDur > 100) F('info', 'Boon Duration over 100%', 'It is capped at 100%; the extra Concentration does nothing.');
+  }
+
+  // mode specific
+  if (mode === 'fractals') {
+    const ar = a.AgonyResistance;
+    F(ar >= 150 ? 'good' : ar >= 50 ? 'warn' : 'bad', `Agony Resistance: ${ar}`, ar >= 150 ? 'Enough for every fractal scale.' : `Fractals hit you with Agony (a % of your max health every second) from about scale 20 upward. Rough targets: ~50 AR for low tiers, ~150 for Tier 4 (scale 76–100). AR comes from Agony Infusions in Ascended/Legendary gear slots.`);
+    const noInf = gear.filter(e => ['Ascended','Legendary'].includes(S.items[e.id]?.rarity) && !(e.infusions||[]).length && e.slot !== 'Amulet');
+    if (noInf.length) F('info', `${noInf.length} Ascended piece${noInf.length>1?'s have':' has'} no infusion`, noInf.map(e => esc(S.items[e.id]?.name)).join(', '));
+    if (lean.support > .25) F('info', `Boon Duration ${fmt(d.boonDur)}%`, 'If you are the group\'s Quickness or Alacrity provider, aim for ~100% boon duration (or whatever your build guide says).');
+  }
+  if (mode === 'pve') {
+    if (d.hp < 15000 && d.armor < 2200) F('info', 'Fragile for solo open world', `${fmt(d.hp)} health and ${fmt(d.armor)} armor. Full glass is fine in groups; solo, a little Vitality/Toughness (e.g. Marauder, Celestial, Dragon's or a self-heal trait) keeps you alive while you learn.`);
+  }
+  return out;
+}
+
+/* ===================== render character ===================== */
+function renderChar() {
+  const c = S.sel;
+  const bt = c.build_tabs.find(t => t.tab === S.buildTab) || c.build_tabs[0];
+  const eq = equippedFor(c, S.eqTab);
+  const s = computeStats(c, eq, S.weaponSet);
+  const d = derive(c, s, S.mode);
+  const a = s.a; const lean = leanOf(a);
+  const fs = findings(c, eq, s, d, bt.build, S.mode);
+  const tabName = (t, i) => esc(t.name || ('Tab ' + t.tab)) + (t.is_active ? ' (in use)' : '');
+
+  const rows = [
+    ['Power', a.Power, 'How hard your direct hits land.', `${fmt(a.Power)} power`, a.Power/3000],
+    ['Precision', a.Precision, 'Crit chance.', `${fmt(d.crit,1)}% crit chance · ${fmt(d.critFury,1)}% with Fury`, Math.min(d.critFury,100)/100],
+    ['Ferocity', a.CritDamage, 'How hard crits hit.', `crits deal ${fmt(d.critDmg,1)}% damage (normal = 100%)`, (d.critDmg-150)/150],
+    ['Condition Damage', a.ConditionDamage, 'How hard conditions tick (burn, bleed, poison, torment, confusion).', `+${fmt(a.ConditionDamage)} to every condition tick formula`, a.ConditionDamage/1800],
+    ['Expertise', a.ConditionDuration, 'How long YOUR conditions last on enemies.', `+${fmt(d.condiDur,1)}% condition duration (max 100%)`, Math.min(d.condiDur,100)/100],
+    ['Concentration', a.BoonDuration, 'How long boons YOU give last (on you and allies).', `+${fmt(d.boonDur,1)}% boon duration (max 100%)`, Math.min(d.boonDur,100)/100],
+    ['Healing Power', a.Healing, 'How strong your heals and Regeneration are.', `Regeneration heals ${fmt(130 + a.Healing*0.125)}/sec`, a.Healing/1500],
+    ['Toughness', a.Toughness, 'Armor: less damage taken from hits.', `${fmt(d.armor)} armor (toughness + gear defense)`, (d.armor-1000)/2500],
+    ['Vitality', a.Vitality, 'Health pool.', `${fmt(d.hp)} max health`, (d.hp-10000)/20000],
+  ];
+  const leanBar = `<div class="lean">${[['power','--power'],['condi','--condi'],['tank','--tank'],['support','--support']].map(([k,v]) => `<i style="width:${lean[k]*100}%;background:var(${v})"></i>`).join('')}</div>
+    <div class="legend"><span><b style="background:var(--power)"></b>Power ${Math.round(lean.power*100)}%</span><span><b style="background:var(--condi)"></b>Condition ${Math.round(lean.condi*100)}%</span><span><b style="background:var(--tank)"></b>Defense ${Math.round(lean.tank*100)}%</span><span><b style="background:var(--support)"></b>Support ${Math.round(lean.support*100)}%</span></div>`;
+
+  const specHtml = bt.build.specializations.filter(sp => sp.id).map(sp => {
+    const S_ = S.specs[sp.id]; if (!S_) return '';
+    const minors = S_.minor_traits.map(t => S.traits[t]).filter(Boolean);
+    const majors = sp.traits.map(t => S.traits[t]);
+    return `<div class="spec"><img class="sp" src="${S_.icon}" alt=""><div><div class="big">${esc(S_.name)}${S_.elite ? '<span class="tag">elite spec</span>' : ''}</div>
+      ${majors.map((t,i) => t ? `<div class="trait"><img src="${t.icon}" alt=""><div><b>${esc(t.name)}</b> <span class="tag">${['Adept','Master','Grandmaster'][i]}</span><div class="d">${clean(t.description)}</div></div></div>` : `<div class="trait muted">— no ${['Adept','Master','Grandmaster'][i]} trait picked —</div>`).join('')}
+      <details><summary class="plain">Always-on minor traits (${minors.length})</summary>${minors.map(t => `<div class="trait"><img src="${t.icon}" alt=""><div><b>${esc(t.name)}</b><div class="d">${clean(t.description)}</div></div></div>`).join('')}</details>
+    </div></div>`;
+  }).join('');
+
+  const sk = bt.build.skills;
+  const skillCard = (id, k) => { const x = S.skills[id]; return x ? `<div class="skill"><img src="${x.icon}" alt=""><div class="k">${k}</div><b>${esc(x.name)}</b><div class="d">${clean(x.description)}</div></div>` : `<div class="skill muted"><div class="k">${k}</div>empty</div>`; };
+  let extraSkills = '';
+  if (bt.build.legends?.some(Boolean)) extraSkills = `<p class="plain">Legends: ${bt.build.legends.filter(Boolean).map(l => esc(S.skills[S.legends[l]?.swap]?.name || l)).join(' / ')}</p>`;
+  if (bt.build.pets?.terrestrial?.some(Boolean)) extraSkills = `<p class="plain">Pets: ${bt.build.pets.terrestrial.filter(Boolean).map(p => esc(S.pets[p]?.name || p)).join(' / ')}</p>`;
+
+  const gearRows = GEAR_SLOTS.concat(['WeaponA1','WeaponA2','WeaponB1','WeaponB2']).map(sl => {
+    const e = eq.find(x => x.slot === sl);
+    if (!e) return sl.startsWith('Weapon') ? '' : `<tr><td class="muted">${SLOT_LABEL[sl]}</td><td class="muted" colspan="3">empty</td></tr>`;
+    const it = S.items[e.id] || { name: 'Item ' + e.id, rarity:'Basic' };
+    const st = statsOf(e);
+    const statTxt = st.name ? `<b>${esc(st.name.replace(/'s$/,"'s"))}</b><div class="plain">${Object.entries(st.attrs).sort((x,y)=>y[1]-x[1]).map(([k,v]) => `+${v} ${NAME[k]||k}`).join(', ')}</div>`
+      : (sl === 'Relic' ? `<div class="plain">${clean(it.description || it.details?.description || '')}</div>` : '<span class="muted">—</span>');
+    const ups = (e.upgrades||[]).map(u => S.items[u]).filter(Boolean).map(u => {
+      const extra = u.details?.type === 'Rune' ? '' : clean(u.details?.infix_upgrade?.buff?.description || '');
+      return `<div><span class="r-${u.rarity}">${esc(u.name)}</span>${extra ? `<div class="plain">${extra}</div>` : ''}</div>`; }).join('');
+    const inf = (e.infusions||[]).map(u => S.items[u]?.name).filter(Boolean);
+    const dim = sl.startsWith('Weapon') && sl[6] !== S.weaponSet ? ' style="opacity:.55"' : '';
+    return `<tr${dim}><td class="muted">${SLOT_LABEL[sl]}</td><td><img src="${it.icon}" alt=""><span class="r-${it.rarity}">${esc(it.name)}</span>${it.details?.type && sl.startsWith('Weapon') ? `<span class="tag">${esc(it.details.type)}</span>` : ''}</td><td>${statTxt}</td><td>${ups || '<span class="muted">—</span>'}${inf.length ? `<div class="plain">${inf.map(esc).join(', ')}</div>` : ''}</td></tr>`;
+  }).join('');
+  const runeTxt = Object.entries(s.extra.runes).map(([id,n]) => { const r = S.items[id]; return `<div style="margin-top:8px"><b class="r-${r.rarity}">${esc(r.name)}</b> <span class="tag">${n}/6 active</span><ol class="plain" style="margin:4px 0 0 18px;padding:0">${(r.details.bonuses||[]).map((b,i) => `<li style="${i<n?'color:var(--text)':''}">${clean(b)}</li>`).join('')}</ol></div>`; }).join('');
+
+  $('#charview').innerHTML = `
+  <div class="panel">
+    <h2><span style="color:${PROF_COLOR[c.profession]}">${esc(c.name)}</span> <span class="sub">Level ${c.level} ${c.race} ${c.profession} · ${Math.round(c.age/3600)} h played</span></h2>
+    <div class="controls">
+      <label>Build template <select id="selBuild">${c.build_tabs.map(t => `<option value="${t.tab}" ${t.tab===bt.tab?'selected':''}>${tabName(t)}</option>`).join('')}</select></label>
+      <label>Equipment template <select id="selEq">${(c.equipment_tabs||[]).map(t => `<option value="${t.tab}" ${t.tab===S.eqTab?'selected':''}>${tabName(t)}</option>`).join('')}</select></label>
+      <label>Weapon set <span class="seg" id="segW"><button data-v="A" class="${S.weaponSet==='A'?'on':''}">A</button><button data-v="B" class="${S.weaponSet==='B'?'on':''}">B</button></span></label>
+      <label>Game mode <span class="seg" id="segM"><button data-v="pve" class="${S.mode==='pve'?'on':''}">Open world / Story</button><button data-v="fractals" class="${S.mode==='fractals'?'on':''}">Fractals</button><button data-v="pvp" class="${S.mode==='pvp'?'on':''}">PvP</button></span></label>
+    </div>
+    ${S.mode==='pvp' ? '<div class="banner">PvP mode: the stats below show your PvE gear, which PvP ignores. Fury is 20% crit here instead of 25%.</div>' : ''}
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>Your stats in plain English <span class="sub">from gear, runes and infusions only</span></h2>
+      <table><thead><tr><th>Stat</th><th class="num">Points</th><th>What it means for you</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td><b>${r[0]}</b><div class="plain">${r[2]}</div></td><td class="num big">${fmt(r[1])}</td><td>${r[3]}<div class="bar"><i style="width:${Math.max(0,Math.min(1,r[4]))*100}%"></i></div></td></tr>`).join('')}
+      <tr><td><b>Agony Resistance</b><div class="plain">Fractals only.</div></td><td class="num big">${a.AgonyResistance}</td><td>${a.AgonyResistance >= 150 ? 'enough for any fractal' : 'aim for ~150 for Tier 4 fractals'}</td></tr>
+      </tbody></table>
+      <p class="plain">Average hit vs a non-crit: <b>×${fmt(d.avgHit,2)}</b> without Fury, <b>×${fmt(d.avgHitFury,2)}</b> with Fury. (Crit chance × extra crit damage, rolled into one number.)<br>
+      Not included: trait bonuses, food, utility consumables and boons like Might, so your in-game Hero panel will read higher. This page shows what your <i>gear</i> gives.</p>
+    </div>
+    <div>
+      <div class="panel"><h2>What your gear is built for</h2>${leanBar}
+        <p class="plain">Share of your bonus stat points (above the 1000 base) going to each role.</p></div>
+      <div class="panel"><h2>Build check <span class="sub">${S.mode==='pve'?'open world / story':S.mode==='fractals'?'fractals':'PvP'}</span></h2>
+        ${fs.length ? fs.map(f => `<div class="finding ${f.lvl}"><span class="dot"></span><div><b>${f.title}</b><p>${f.body}</p></div></div>`).join('') : '<p class="plain">Nothing obvious to fix.</p>'}
+      </div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h2>Traits <span class="sub">your three specializations</span></h2>${specHtml}</div>
+    <div class="panel"><h2>Skills</h2><div class="skills">${skillCard(sk.heal,'Heal')}${sk.utilities.map(u => skillCard(u,'Utility')).join('')}${skillCard(sk.elite,'Elite')}</div>${extraSkills}
+      ${runeTxt ? `<h2 style="margin-top:16px">Rune bonuses</h2>${runeTxt}` : ''}</div>
+  </div>
+  <div class="panel gear"><h2>Gear <span class="sub">greyed weapons = the other weapon set</span></h2>
+    <table><thead><tr><th>Slot</th><th>Item</th><th>Stats</th><th>Upgrades / infusions</th></tr></thead><tbody>${gearRows}</tbody></table></div>`;
+
+  $('#selBuild').onchange = e => { S.buildTab = +e.target.value; renderChar(); };
+  $('#selEq').onchange = e => { S.eqTab = +e.target.value; renderChar(); };
+  $('#segW').onclick = e => { const b = e.target.closest('button'); if (b) { S.weaponSet = b.dataset.v; renderChar(); } };
+  $('#segM').onclick = e => { const b = e.target.closest('button'); if (b) { S.mode = b.dataset.v; try { localStorage.setItem('gw2h.mode', S.mode); } catch(x){} renderChar(); } };
+}
+
+/* ===================== cheat sheet ===================== */
+const STATS = [
+  ['Power','Hit harder','Raises the damage of every direct hit (weapon skills, utility skills). Base 1000 at level 80.'],
+  ['Precision','Crit chance','Base crit chance is 5%. Every 21 Precision above 1000 = +1% crit chance.'],
+  ['Ferocity','Crit damage','Crits start at 150% damage. Every 15 Ferocity = +1% crit damage. Useless if you rarely crit.'],
+  ['Condition Damage','Damage over time hits harder','Makes Burning, Bleeding, Poison, Torment and Confusion tick harder. Ignores enemy armor.'],
+  ['Expertise','Your conditions last longer','Every 15 Expertise = +1% condition duration, max +100%. Longer conditions = more ticks = more damage.'],
+  ['Concentration','Your boons last longer','Every 15 Concentration = +1% boon duration, max +100%. Matters for support builds giving Quickness/Alacrity/Might to the group.'],
+  ['Healing Power','Heals harder','Boosts your heal skill, Regeneration and any healing you give allies.'],
+  ['Toughness','Take less hit damage','Adds to your Armor. More Armor = less damage from direct hits (not from conditions). Bosses usually attack the highest-Toughness player.'],
+  ['Vitality','More health','Every point = 10 health. Health also depends on profession (Warrior/Necro highest, Ele/Guardian/Thief lowest).'],
+  ['Agony Resistance','Fractal-only shield','Reduces Agony damage in Fractals. Comes from Agony Infusions in Ascended gear. ~150 for Tier 4.'],
+];
+const DERIVED = [
+  ['Critical Chance','5% + (Precision − 1000) ÷ 21','100% is the cap, extra is wasted. Fury adds +25% (PvE) or +20% (PvP/WvW).'],
+  ['Critical Damage','150% + Ferocity ÷ 15','A crit deals this much of a normal hit.'],
+  ['Condition Duration','Expertise ÷ 15 (+ rune %)','Capped at 100%.'],
+  ['Boon Duration','Concentration ÷ 15 (+ rune %)','Capped at 100%.'],
+  ['Health','profession base + Vitality × 10','Base: Warrior/Necro 9,212 · Engineer/Ranger/Mesmer/Revenant 5,922 · Ele/Guardian/Thief 1,645.'],
+  ['Armor','Toughness + gear Defense','Heavy armor (Warrior/Guardian/Revenant) has the most Defense, light (Ele/Mesmer/Necro) the least.'],
+];
+const BOONS = [
+  ['Might','+30 Power AND +30 Condition Damage per stack','Stacks up to 25 (= +750 each). The single biggest damage boon. Stacks intensity.'],
+  ['Fury','+25% crit chance (PvE) · +20% (PvP/WvW)','This is why Fury "affects Ferocity": more crits means your Ferocity (crit damage) actually gets used.'],
+  ['Quickness','Skills & actions 50% faster','Attacks, casts, stomps, rezzes — everything animates faster. Groups need someone providing it.'],
+  ['Alacrity','Cooldowns recharge 25% faster','Skills come back in 80% of the time. The other "must-have" group boon.'],
+  ['Protection','−33% damage from hits','Does not reduce condition damage.'],
+  ['Resolution','−33% condition damage taken','The condition-damage version of Protection.'],
+  ['Regeneration','Heal every second','130 + 12.5% of Healing Power per second at level 80.'],
+  ['Vigor','+50% endurance regen','More dodges.'],
+  ['Swiftness','+33% movement speed','Out-of-combat travel and kiting.'],
+  ['Stability','Immune to crowd control','Can\'t be knocked down, pushed, pulled, launched, stunned, dazed, feared or taunted. Each stack absorbs one CC hit.'],
+  ['Aegis','Blocks the next attack','One free block.'],
+  ['Resistance','Your movement/control conditions do nothing','Chill, cripple, immobilize, fear, blind, weakness, slow etc. are ignored while it lasts (they still tick down).'],
+];
+const CONDS = [
+  ['Burning','Damage every second','Hard-hitting damage over time. Stacks intensity.','dmg'],
+  ['Bleeding','Damage every second','Weaker per stack, but stacks very high. Stacks intensity.','dmg'],
+  ['Poison','Damage every second + −33% healing','Also cuts the enemy\'s healing.','dmg'],
+  ['Torment','Damage every second','Extra damage if the target is standing still.','dmg'],
+  ['Confusion','Damage when they use a skill','Punishes enemies that keep attacking.','dmg'],
+  ['Vulnerability','+1% damage taken per stack','Up to 25 stacks. Boosts both hit and condition damage on the target.','ctl'],
+  ['Weakness','Half of hits glance (50% damage)','Also −50% endurance regen.','ctl'],
+  ['Chilled','−66% move speed, −66% skill recharge speed','The opposite of Alacrity + Swiftness.','ctl'],
+  ['Crippled','−50% move speed','','ctl'],
+  ['Immobilized','Can\'t move','You can still use skills.','ctl'],
+  ['Slow','Skills & actions slower','The opposite of Quickness.','ctl'],
+  ['Blinded','Next attack misses','','ctl'],
+  ['Fear','Run away, can\'t act','Counts as crowd control (breaks bars).','ctl'],
+  ['Taunt','Forced to attack the taunter','Counts as crowd control.','ctl'],
+];
+const GLOSSARY = [
+  ['Power build','Damage comes from direct hits and crits. Gear: Power + Precision + Ferocity (Berserker\'s, Assassin\'s, Dragon\'s, Marauder).'],
+  ['Condi build','Damage comes from conditions ticking. Gear: Condition Damage + Expertise (Viper\'s, Sinister, Grieving, Rabid, Dire, Trailblazer\'s).'],
+  ['Hybrid','Uses both. Celestial (every stat a little) and Viper\'s/Grieving are common hybrids.'],
+  ['DPS','Damage per second.'],
+  ['Boon DPS / Quick-DPS / Alac-DPS','A damage build that also keeps Quickness or Alacrity up on the group. Needs some Concentration.'],
+  ['Heal / Healer','A support build focused on Healing Power + boons (Harrier\'s, Minstrel\'s, Plaguedoctor\'s).'],
+  ['Uptime','% of the fight a boon is active. "100% quickness uptime" = never drops.'],
+  ['CC / Breakbar','Crowd control. A boss\'s blue bar breaks when the group lands enough CC (stuns, knockdowns, fear…).'],
+  ['Cleanse','Remove conditions from yourself or allies.'],
+  ['Strip / Corrupt','Remove boons from enemies, or turn them into conditions.'],
+  ['Zerk','Short for Berserker\'s gear (full glass-cannon power).'],
+  ['Glass cannon','All damage, no defense stats.'],
+  ['Exotic / Ascended / Legendary','Gear tiers. Exotic (orange) is the practical goal; Ascended (pink) is ~5–10% better with infusion slots; Legendary (purple) = Ascended stats you can swap freely.'],
+  ['Rune','Goes in armor. Bonuses unlock per matching piece, full effect at 6/6.'],
+  ['Sigil','Goes in weapons. 1 per one-handed weapon, 2 per two-hander. Active only on the equipped weapon set.'],
+  ['Relic','Separate slot with one strong effect, usually triggered by your elite skill.'],
+  ['Infusion','Ascended-only slots. Agony Infusions give Agony Resistance for Fractals.'],
+  ['Templates','Build tabs (traits + skills) and Equipment tabs (gear) can be swapped separately at any time out of combat.'],
+];
+let comboCache = null;
+async function renderCheat() {
+  const el = $('#tab-cheat');
+  if (el.dataset.done) return; el.dataset.done = 1;
+  el.innerHTML = `
+  <h2>The 10-second version</h2>
+  <p class="lead">Ignore the fancy names. Every stat is one of these:</p>
+  <div class="cards">${STATS.map(s => `<div class="card stat"><h3>${s[0]} <small>= ${s[1]}</small></h3><p>${s[2]}</p></div>`).join('')}</div>
+  <h2>The numbers behind them</h2>
+  <div class="panel"><table><thead><tr><th>Shown in Hero panel</th><th>Formula (level 80)</th><th>Notes</th></tr></thead><tbody>${DERIVED.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="plain">${r[2]}</td></tr>`).join('')}</tbody></table>
+  <p class="plain"><b>Example:</b> 1,840 Precision → 5 + 840/21 = 45% crit. Add Fury → 70%. With 1,200 Ferocity crits deal 150 + 80 = 230%.</p></div>
+  <h2>Boons <span class="muted" style="font-size:13px;font-weight:400">(good things on you, orange icons, top row)</span></h2>
+  <div class="cards">${BOONS.map(b => `<div class="card boon"><h3>${b[0]}</h3><div class="real">${b[1]}</div><p>${b[2]}</p></div>`).join('')}</div>
+  <h2>Conditions <span class="muted" style="font-size:13px;font-weight:400">(bad things on a target, red icons, bottom row)</span></h2>
+  <div class="cards">${CONDS.map(b => `<div class="card cond"><h3>${b[0]} <small>${b[3]==='dmg'?'damage':'control'}</small></h3><div class="real">${b[1]}</div>${b[2]?`<p>${b[2]}</p>`:''}</div>`).join('')}</div>
+  <p class="plain">Damage conditions get stronger with <b>Condition Damage</b> and last longer with <b>Expertise</b>. Conditions ignore armor, Toughness and Protection.</p>
+  <h2>Stat combo decoder</h2>
+  <p class="lead">Gear prefixes like "Berserker's" are just bundles of stats. <span class="maj">Bold</span> = the big stat(s), grey = smaller ones. Live from the GW2 API.</p>
+  <input class="search" id="comboSearch" placeholder="Filter, e.g. viper, ferocity, healing…">
+  <div class="panel"><table class="combo"><tbody id="comboBody"><tr><td class="muted">Loading…</td></tr></tbody></table></div>
+  <h2>Jargon you'll see in build guides</h2>
+  <div class="panel"><table><tbody>${GLOSSARY.map(g => `<tr><td style="white-space:nowrap"><b>${g[0]}</b></td><td class="plain">${g[1]}</td></tr>`).join('')}</tbody></table></div>
+  <h2>Mode differences</h2>
+  <div class="cards">
+    <div class="card"><h3>Open world / Story</h3><p>Anything that kills things and keeps you alive works. Solo, a bit of survivability (Vitality, Toughness or self-healing) beats a few % extra damage. Celestial is popular because it does everything a bit.</p></div>
+    <div class="card"><h3>Fractals</h3><p>Group content. You pick a role (DPS, Quickness or Alacrity support, healer) and gear fully into it. Needs Agony Resistance from scale ~20 up. Ascended gear for infusion slots.</p></div>
+    <div class="card"><h3>PvP (sPvP)</h3><p>Your gear doesn't matter. In the PvP build panel you choose one <b>amulet</b> (a stat bundle), one rune and sigils. Everyone is equal; traits, skills and how you play decide. Fury gives 20% crit here.</p></div>
+  </div>`;
+  try {
+    comboCache = comboCache || await api('itemstats', { ids:'all' });
+    const seen = new Set(); const rows = [];
+    for (const c of comboCache) {
+      if (!c.name || c.attributes.length < 2 || seen.has(c.name)) continue; seen.add(c.name);
+      const max = Math.max(...c.attributes.map(x => x.multiplier));
+      const attrs = [...c.attributes].sort((x,y) => y.multiplier - x.multiplier);
+      rows.push({ name:c.name, html: attrs.map(x => `<span class="${x.multiplier >= max - 1e-6 ? 'maj' : 'min'}">${x.multiplier >= max - 1e-6 ? '<b>' : ''}${NAME[x.attribute]||x.attribute}${x.multiplier >= max - 1e-6 ? '</b>' : ''}</span>`).join(', '), text:(c.name + ' ' + attrs.map(x => NAME[x.attribute]||x.attribute).join(' ')).toLowerCase() });
+    }
+    rows.sort((x,y) => x.name.localeCompare(y.name));
+    const draw = q => $('#comboBody').innerHTML = rows.filter(r => !q || r.text.includes(q)).map(r => `<tr><td>${esc(r.name)}</td><td>${r.html}</td></tr>`).join('') || '<tr><td class="muted">No match</td></tr>';
+    draw(''); $('#comboSearch').oninput = e => draw(e.target.value.trim().toLowerCase());
+  } catch (e) { $('#comboBody').innerHTML = `<tr><td class="err">Could not load stat combos: ${esc(e.message)}</td></tr>`; }
+}
+
+/* ===================== wiring ===================== */
+document.querySelector('nav').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  $('#tab-builds').hidden = b.dataset.tab !== 'builds'; $('#tab-cheat').hidden = b.dataset.tab !== 'cheat';
+  if (b.dataset.tab === 'cheat') renderCheat();
+};
+$('#load').onclick = load;
+$('#key').onkeydown = e => { if (e.key === 'Enter') load(); };
+let saved = window.GW2_API_KEY || '';
+try { saved = saved || localStorage.getItem('gw2h.key') || ''; } catch(e) {}
+if (saved) { $('#key').value = saved; load(); }
+</script>
+</body>
+</html>
