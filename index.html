@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GW2 Build Helper</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 :root{
   --bg:#14161b; --panel:#1d2027; --panel2:#252932; --line:#333845; --text:#e6e8ee; --muted:#9aa1b1;
@@ -21,6 +22,8 @@ header{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:
 header h1{font-size:18px;margin:0;color:var(--accent)}
 nav button{background:none;border:1px solid transparent;color:var(--muted);padding:6px 12px;border-radius:6px;cursor:pointer;font:inherit}
 nav button.on{color:var(--text);border-color:var(--line);background:var(--panel2)}
+nav a.navlink{color:var(--muted);padding:6px 12px;border-radius:6px;text-decoration:none;border:1px solid transparent}
+nav a.navlink:hover{color:var(--text)}
 .keybox{margin-left:auto;display:flex;gap:6px;align-items:center}
 .keybox input{width:260px;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:5px 8px;border-radius:6px}
 button.btn{background:var(--accent);color:#1b1e25;border:0;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600}
@@ -92,10 +95,58 @@ th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;le
 .maj{color:var(--text)} .min{color:var(--muted)}
 .spinner{color:var(--muted);padding:30px;text-align:center}
 .err{color:var(--bad)}
+.ok{color:var(--good)} .warnc{color:var(--warn)} .condt{color:var(--info)}
+.off{opacity:.5}
+.wi-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.wi-row .might{display:flex;gap:8px;align-items:center;font-weight:600}
+.wi-row input[type=range]{width:150px;accent-color:var(--accent)}
+.wi-row input.amt{width:80px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font:inherit}
+.tog{background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:16px;padding:5px 12px;cursor:pointer;font:inherit}
+.tog.on{background:var(--good);color:#10261a;border-color:var(--good);font-weight:600}
+.presets{margin-left:auto;display:flex;gap:6px}
+table.wi tr.chg td:nth-child(5){color:var(--accent)}
+.src{font-size:12px;color:var(--muted);margin-top:3px}
+.k-trait{color:var(--condi)} .k-skill{color:var(--condi)} .k-boon{color:var(--good)}
+.tcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:1150px){.tcols{grid-template-columns:1fr}}
+.spec-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:15px}
+.spec-h img{width:30px;height:30px;border-radius:6px}
+.tc{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;font-size:13px}
+.tc.minor{border-style:dashed}
+.tc-h{display:flex;gap:8px}
+.tc-h img{width:32px;height:32px;border-radius:5px;flex:0 0 32px}
+.tc .d{color:var(--muted);font-size:12.5px;margin-top:2px}
+.tc-r{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.lbl{font-size:10.5px;font-weight:700;letter-spacing:.05em;border-radius:4px;padding:2px 0;text-align:center;align-self:start}
+.lbl.when{background:color-mix(in srgb,var(--info) 25%,transparent);color:var(--info)}
+.lbl.does{background:color-mix(in srgb,var(--accent) 25%,transparent);color:var(--accent)}
+.lbl.stats{background:color-mix(in srgb,var(--good) 25%,transparent);color:var(--good)}
+.lbl.pets{background:color-mix(in srgb,var(--warn) 25%,transparent);color:var(--warn)}
+.petfam{margin-top:6px} .petfam table{border-collapse:collapse;font-size:12.5px;margin-top:6px} .petfam td,.petfam th{padding:3px 10px 3px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.badge{font-size:11px;padding:1px 7px;border-radius:10px;margin-left:4px}
+.badge.on{background:var(--good);color:#10261a} .badge.off{border:1px solid var(--line);color:var(--muted)}
+.bc{border-bottom:1px solid var(--line);padding:8px 0}
+.bc:last-child{border-bottom:0}
+.bc ul{margin:4px 0 0 18px;padding:0;font-size:13px}
+.bc .used{font-size:12.5px;color:var(--good);margin-top:3px}
+.dir{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:4px;margin-right:4px;vertical-align:1px;white-space:nowrap;cursor:help}
+.dir-self{background:color-mix(in srgb,var(--info) 22%,transparent);color:var(--info)}
+.dir-foe{background:color-mix(in srgb,var(--power) 22%,transparent);color:var(--power)}
+.dir-incoming{background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad)}
+.dir-ally{background:color-mix(in srgb,var(--good) 22%,transparent);color:var(--good)}
+.dir-pet{background:color-mix(in srgb,var(--condi) 22%,transparent);color:var(--condi)}
+.tag.chk{color:var(--good);border-color:var(--good)}
+.tc .sum{font-size:13px;margin-top:3px}
+.tc-n{margin-top:8px;font-size:12px;color:var(--muted);font-style:italic}
+.tc details.raw{margin-top:6px;font-size:12px;color:var(--muted)}
+.modh{font-size:14px;margin:14px 0 6px}
+.modg{font-size:13px;padding:6px 0;border-top:1px solid var(--line)}
 a{color:var(--info)}
 </style>
 <!-- Optional: a local file that sets window.GW2_API_KEY so you don't have to paste the key. Never share or commit it. -->
 <script src="apikey.local.js" onerror="void 0"></script>
+<!-- Local game data (built by tools/build_db.py): traits, skills, specs, weapons + checked trait notes. -->
+<script src="data/gw2data.js" onerror="void 0"></script>
 </head>
 <body>
 <header>
@@ -103,6 +154,8 @@ a{color:var(--info)}
   <nav>
     <button data-tab="builds" class="on">My Builds</button>
     <button data-tab="cheat">Cheat Sheet</button>
+    <a class="navlink" href="story.html">Story</a>
+    <a class="navlink" href="overviews.html">Spec overviews</a>
   </nav>
   <div class="keybox">
     <input id="key" type="password" placeholder="Paste GW2 API key (account, characters, builds, inventories)" autocomplete="off">
@@ -138,8 +191,14 @@ const POWER_WORDS = /\b(critical|ferocity|precision|strike damage|power|fury|vul
 const SUPPORT_WORDS = /\b(allies|ally|boon duration|concentration|quickness|alacrity|healing|heal|regeneration|protection|stability|aegis|barrier)\b/gi;
 
 /* ===================== state ===================== */
-const S = { key:'', chars:[], items:{}, stats:{}, specs:{}, traits:{}, skills:{}, pets:{}, legends:{}, sel:null, buildTab:null, eqTab:null, weaponSet:'A', mode:'pve' };
+const S = { key:'', chars:[], items:{}, stats:{}, specs:{}, traits:{}, skills:{}, pets:{}, legends:{}, profs:{}, wi:{}, sel:null, buildTab:null, eqTab:null, weaponSet:'A', mode:'pve' };
 try { S.mode = localStorage.getItem('gw2h.mode') || 'pve'; } catch(e) {}
+// Seed from the local database export so only character data has to come from the API.
+const GD = window.GW2DATA || null;
+const NOTES = GD?.notes || {};
+const PET_FAM = GD?.pet_family_traits || {};   // trait id -> pet families it names (data/notes/pets.json)
+if (GD) { Object.assign(S.specs, GD.specializations); Object.assign(S.traits, GD.traits); Object.assign(S.skills, GD.skills);
+  Object.assign(S.profs, GD.professions); Object.assign(S.legends, GD.legends); Object.assign(S.pets, GD.pets); Object.assign(S.stats, GD.itemstats); }
 
 /* ===================== helpers ===================== */
 const $ = s => document.querySelector(s);
@@ -192,7 +251,14 @@ async function load() {
     await Promise.all([ many('itemstats', stats, S.stats), many('specializations', specs, S.specs), many('pets', pets, S.pets) ]);
     for (const sp of Object.values(S.specs)) traits.push(...sp.minor_traits);
     await many('traits', traits, S.traits);
-    for (const id of [...new Set(legends)]) { try { S.legends[id] = await api('legends/' + id); skills.push(S.legends[id].swap); } catch(e) {} }
+    for (const id of [...new Set(legends)]) { try { if (!S.legends[id]) S.legends[id] = await api('legends/' + id); skills.push(S.legends[id].swap); } catch(e) {} }
+    // profession data (weapon skills), then every weapon skill for weapons the characters hold
+    for (const p of [...new Set(S.chars.map(c => c.profession))]) { if (S.profs[p]) continue; try { S.profs[p] = await api('professions/' + p, { v: '2019-12-19T00:00:00.000Z' }); } catch(e) { console.warn(e); } }
+    for (const c of S.chars) for (const e of [...(c.equipment||[]), ...(c.equipment_tabs||[]).flatMap(t => t.equipment)]) {
+      if (!/^Weapon[AB][12]$/.test(e.slot || '')) continue;
+      const k = profWeaponKey(S.profs[c.profession], S.items[e.id]?.details?.type);
+      if (k) skills.push(...S.profs[c.profession].weapons[k].skills.map(s => s.id));
+    }
     await many('skills', skills, S.skills);
     $('#builds-empty').hidden = true; $('#builds-ui').hidden = false;
     if (need.length) $('#charview').insertAdjacentHTML('beforebegin', `<div class="banner">This key is missing: ${need.join(', ')}. Some panels may be empty.</div>`);
@@ -373,6 +439,457 @@ function findings(c, eq, s, d, build, mode) {
   return out;
 }
 
+/* ===================== trait & skill effects engine ===================== */
+const BOON_NAMES = ['Might','Fury','Quickness','Alacrity','Protection','Resolution','Regeneration','Vigor','Swiftness','Stability','Aegis','Resistance'];
+const BOON_PLAIN = { Might:'+30 Power & +30 Condition Damage per stack (max 25)', Fury:'+25% crit chance (20% in PvP/WvW)', Quickness:'skills & actions 50% faster', Alacrity:'cooldowns recharge 25% faster',
+  Protection:'−33% damage from hits', Resolution:'−33% condition damage taken', Regeneration:'heal every second', Vigor:'+50% endurance regen', Swiftness:'+33% move speed',
+  Stability:'immune to crowd control', Aegis:'blocks the next attack', Resistance:'control conditions do nothing' };
+const COND_RX = { Burning:/burn/, Bleeding:/bleed/, Poisoned:/poison/, Torment:/torment/, Confusion:/confus/, Vulnerability:/vulnerab/, Weakness:/weak(en|ness)/,
+  Chilled:/chill/, Crippled:/crippl/, Immobile:/immobil/, Slow:/\bslow/, Blinded:/blind/, Fear:/\bfear/, Taunt:/taunt/ };
+const STAT_TEXT = [['condition damage','ConditionDamage'],['healing power','Healing'],['power','Power'],['precision','Precision'],['toughness','Toughness'],
+  ['vitality','Vitality'],['ferocity','CritDamage'],['expertise','ConditionDuration'],['concentration','BoonDuration']];
+const plainTxt = s => String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+const textStat = t => { t = String(t || '').toLowerCase(); const m = STAT_TEXT.find(([w]) => t.includes(w)); return m ? m[1] : null; };
+const isBoon = s => BOON_NAMES.includes(s);
+const condName = s => Object.keys(COND_RX).find(k => k.toLowerCase() === String(s).toLowerCase() || COND_RX[k].test(String(s).toLowerCase()));
+let AMT = {}; try { AMT = JSON.parse(localStorage.getItem('gw2h.amt') || '{}'); } catch(e) {}
+const saveAmt = () => { try { localStorage.setItem('gw2h.amt', JSON.stringify(AMT)); } catch(e) {} };
+
+function profWeaponKey(prof, type) {
+  if (!prof || !type) return null;
+  const keys = Object.keys(prof.weapons || {}); const t = type.toLowerCase();
+  return keys.find(k => k.toLowerCase() === t) || (t === 'harpoon' ? keys.find(k => k === 'Spear') : null) || null;
+}
+// What this build can actually use: slotted skills, weapon skills of the active set, chosen + minor traits.
+function buildCtx(c, bt, eq, set, mode) {
+  const b = bt.build, slotted = [];
+  const add = (id, slot, kind) => { const s = S.skills[id]; if (s && !slotted.some(x => x.s.id === id)) slotted.push({ s, slot, kind }); };
+  add(b.skills.heal, 'Heal skill', 'heal'); b.skills.utilities.forEach(u => add(u, 'Utility skill', 'utility')); add(b.skills.elite, 'Elite skill', 'elite');
+  const prof = S.profs[c.profession];
+  const wTypes = eq.filter(e => e.slot === 'Weapon' + set + '1' || e.slot === 'Weapon' + set + '2').map(e => S.items[e.id]?.details?.type).filter(Boolean);
+  for (const t of new Set(wTypes)) { const k = profWeaponKey(prof, t); if (k) for (const w of prof.weapons[k].skills) add(w.id, k + (w.attunement ? ' (' + w.attunement + ')' : '') + ' ' + w.slot.replace('Weapon_', '#'), 'weapon'); }
+  const traits = [];
+  for (const sp of b.specializations.filter(sp => sp.id && S.specs[sp.id])) {
+    const SP = S.specs[sp.id];
+    SP.minor_traits.forEach(t => S.traits[t] && traits.push({ t: S.traits[t], minor: true, spec: SP }));
+    sp.traits.forEach((t, i) => S.traits[t] && traits.push({ t: S.traits[t], tier: i, spec: SP }));
+  }
+  return { pvp: mode === 'pvp', slotted, traits, traitIds: new Set(traits.map(x => x.t.id)),
+    byName: new Map(slotted.map(x => [x.s.name.toLowerCase(), x])), weapons: wTypes.map(w => w.toLowerCase()) };
+}
+function skillFacts(s, ctx) { return [...(s.facts || []), ...(s.traited_facts || []).filter(f => ctx.traitIds.has(f.requires_trait))]; }
+
+// boon/condition name -> list of things in this build that apply it
+function buildSources(ctx) {
+  const src = {}; const add = (k, e) => { if (!k) return; (src[k] = src[k] || []).push(e); };
+  for (const { s, slot, kind } of ctx.slotted) for (const f of skillFacts(s, ctx)) if (f.type === 'Buff' && f.status && f.status !== s.name)
+    add(isBoon(f.status) ? f.status : (condName(f.status) || f.status), { name: s.name, icon: s.icon, slot, kind, dur: f.duration, n: f.apply_count || 1, via: f.requires_trait ? S.traits[f.requires_trait]?.name : null });
+  for (const { t } of ctx.traits) for (const f of t.facts || []) {
+    const key = isBoon(f.status) ? f.status : (condName(f.status) || f.status);
+    if (f.type === 'Buff' && f.status) add(key, { name: t.name, icon: t.icon, slot: 'Trait', kind: 'trait', dur: f.duration, n: f.apply_count || 1, when: triggerSummary(t, ctx) });
+    if (f.type === 'PrefixedBuff' && f.status) {
+      const pre = f.prefix?.status || '', sk = ctx.byName.get(pre.toLowerCase());
+      const isUtilityType = /<c=@abilitytype>/.test(f.prefix?.description || '');   // signets, meditations… must be slotted
+      add(key, { name: pre, icon: f.prefix?.icon, slot: sk ? sk.slot : (isUtilityType ? 'not slotted' : 'profession mechanic'), kind: sk ? sk.kind : 'mechanic',
+        dur: f.duration, n: f.apply_count || 1, via: t.name, off: !sk && isUtilityType });
+    }
+  }
+  return src;
+}
+
+// When does a stat bonus apply? Read from the fact's own label and the ONE sentence of the
+// trait text that talks about that stat (so "Your ferocity is increased." stays always-on even
+// if another sentence of the same trait is conditional).
+const STAT_KW = { Power: /\bpower\b/, Precision: /precision/, Toughness: /toughness/, Vitality: /vitality/, CritDamage: /ferocity/, ConditionDamage: /condition damage/,
+  ConditionDuration: /expertise/, BoonDuration: /concentration/, Healing: /healing power/, CritChance: /(critical|crit)[- a-z]*chance|chance to critically/ };
+const TARGET_STATE = /(burning|bleeding|poisoned|chilled|crippled|immobilized|vulnerable|weakened|blinded|tormented|confused|stunned|defiant|disabled) (foes|enemies|targets)/;
+function sentenceFor(g, desc) {
+  const ss = desc.split(/(?<=[.!])\s+/), kw = g.kind === 'conv' ? /based on|percentage of|portion of/ : STAT_KW[g.stat];
+  return ss.find(s => kw && kw.test(s)) || desc;
+}
+function statCond(g, desc, ctx, hasHighHealthFact) {
+  const tx = (g.text || '').toLowerCase(), s = sentenceFor(g, desc);
+  const weapon = w => ({ type: 'weapon', key: w, label: 'only while wielding ' + (/^[aeiou]/.test(w) ? 'an ' : 'a ') + w, auto: ctx.weapons.includes(w) });
+  if (/high-health/.test(tx)) return { type: 'state', key: 'High health', label: 'only while your health is high' };
+  if (/wield|additional/.test(tx)) { const m = tx.match(/wielding (?:a |an )?([a-z]+)/) || desc.match(/(?:while|when) wielding (?:a |an )?([a-z]+)/); if (m) return weapon(m[1]); }
+  if (!tx) { const m = s.match(/^gain [a-z ]+? (?:while|when) wielding (?:a |an )?([a-z]+)/); if (m) return weapon(m[1]); }
+  if (/shroud/.test(tx) || /while in (?:[a-z']+ )?shroud/.test(s)) return { type: 'state', key: 'Shroud', label: 'only while in Shroud' };
+  for (const B of BOON_NAMES) { const b = B.toLowerCase();
+    if (new RegExp(`while (?:you have |you are under |under |affected by )?(?:the effects? of )?${b}|${b} (?:grants|gives)|when you have ${b}`).test(s))
+      return { type: 'boon', key: B, label: 'only while you have ' + B, perStack: B === 'Might' && /might (?:grants|gives)|per stack|each stack/.test(s) }; }
+  const tg = s.match(TARGET_STATE); if (tg) { const k = 'Target is ' + tg[1]; return { type: 'state', key: k, label: 'only against ' + tg[1] + ' foes' }; }
+  if (/behind or (?:the )?side|from behind|flank/.test(s)) return { type: 'state', key: 'Behind / flanking', label: 'only when hitting from behind or the side' };
+  if (/opening strike|next (?:attack|strike|hit)/.test(s)) return { type: 'state', key: 'Opening strike', label: 'only on your opening strike' };
+  if (!hasHighHealthFact && /health is above|above the health threshold|while above/.test(s)) return { type: 'state', key: 'High health', label: 'only while your health is high' };
+  const att = s.match(/while (?:attuned to|in) (fire|water|air|earth)(?: attunement)?/);
+  if (att) return { type: 'state', key: 'Attuned to ' + att[1], label: 'only while attuned to ' + att[1] };
+  return { type: 'always', label: 'always on' };
+}
+// Stat-changing facts of traits (+ signet-style passives on slotted skills)
+// Checked notes (data/notes/*.json) describe conditions as {type, key|keys}; turn that into the engine's cond object.
+function noteCond(w, ctx, perStack) {
+  if (!w || w.type === 'always') return { type: 'always', label: 'always on' };
+  let c;
+  if (w.type === 'boon') c = { type: 'boon', key: w.key, min: w.min, perStack: !!perStack,
+    label: perStack ? 'per stack of ' + w.key : w.min ? `only at ${w.min}+ ${w.key}` : 'only while you have ' + w.key };
+  else if (w.type === 'weapon') { const ks = w.keys || [w.key]; c = { type: 'weapon', key: ks.join('/'), label: 'only while wielding ' + ks.map(k => (/^[aeiou]/.test(k) ? 'an ' : 'a ') + k).join(' or '), auto: ks.some(k => ctx.weapons.includes(k)) }; }
+  else c = { type: 'state', key: w.key, label: 'only when: ' + w.key.toLowerCase() };
+  if (w.and) { c.and = noteCond(w.and, ctx); c.label += ' + ' + c.and.label.replace(/^only (when: |while |at )?/, ''); }
+  return c;
+}
+const noteVal = (x, ctx) => ctx.pvp && x.pvp != null ? x.pvp : x.pve ?? x.pct;
+const noteAlt = (x, ctx) => x.pvp == null ? null : (ctx.pvp ? (x.pve ?? x.pct) : x.pvp);
+// Damage / duration modifiers from checked notes (e.g. Furious Strength +15% strike damage while you have Fury)
+function modEffects(ctx) {
+  const out = [];
+  for (const { t } of ctx.traits) for (const e of NOTES[t.id]?.effects || []) {
+    if (e.pct == null || !['strike_out', 'condi_out', 'strike_in', 'condi_in', 'duration'].includes(e.tag)) continue;
+    const pct = ctx.pvp && e.pvp != null ? e.pvp : e.pct;
+    out.push({ src: t, tag: e.tag, pct, text: e.text, cond: noteCond(e.when, ctx) });
+  }
+  return out;
+}
+function statEffects(ctx) {
+  const out = [];
+  for (const { t } of ctx.traits) {
+    const note = NOTES[t.id];
+    if (note) {                       // checked interpretation wins over guessing from text
+      for (const x of note.stats || []) {
+        if (x.requires && !ctx.traitIds.has(x.requires)) continue;
+        out.push({ kind: x.kind, stat: x.stat, from: x.from, val: noteVal(x, ctx), alt: noteAlt(x, ctx), src: t, srcKind: 'trait', checked: true,
+          petOnly: x.who === 'pet', cond: noteCond(x.when, ctx, x.perStack) });
+      }
+      continue;
+    }
+    const desc = plainTxt(t.description).toLowerCase();
+    if (/\bpets?\b/.test(desc) && !/you and your pet/.test(desc) && !/\b(you|your)\b/.test(desc.replace(/your pets?/g, ''))) continue;   // pet-only bonuses
+    const hasHH = (t.facts || []).some(f => /high-health/i.test(f.text || ''));
+    const groups = new Map();
+    for (const f of t.facts || []) {
+      if (f.type === 'AttributeAdjust') {
+        if (/heal|barrier|siphon|damage while|life|^damage/i.test(f.text || '') && !/condition damage/i.test(f.text || '')) continue;
+        const stat = (f.target && f.target !== 'None' && NAME[f.target]) ? f.target : textStat(f.text);
+        if (!stat || stat === 'Healing' && /heal/i.test(f.text || '')) continue;
+        const k = 'A|' + stat + '|' + (f.text || '');
+        if (!groups.has(k)) groups.set(k, { kind: 'flat', stat, text: f.text || '', vals: [] }); groups.get(k).vals.push(f.value);
+      } else if (f.type === 'Percent' && /critical (hit |strike )?chance/i.test(f.text || '')) {
+        const k = 'P|crit';
+        if (!groups.has(k)) groups.set(k, { kind: 'crit', stat: 'CritChance', text: f.text, vals: [] }); groups.get(k).vals.push(f.percent);
+      } else if (f.type === 'BuffConversion') {
+        const k = 'C|' + f.source + '|' + f.target;
+        if (!groups.has(k)) groups.set(k, { kind: 'conv', from: f.source, stat: f.target, text: f.text || '', vals: [] }); groups.get(k).vals.push(f.percent);
+      }
+    }
+    for (const g of groups.values()) {
+      // Two values for one bonus = game-mode split. The API does NOT say which is PvE (the order varies),
+      // so auto-read traits show the first value and flag the other one. Checked notes fix this.
+      const val = g.vals[0];
+      out.push({ ...g, val, alt: g.vals.length > 1 ? g.vals[1] : null, altUnknown: g.vals.length > 1, src: t, srcKind: 'trait', cond: statCond(g, desc, ctx, hasHH) });
+    }
+  }
+  for (const { s, kind } of ctx.slotted) if (kind !== 'weapon') for (const f of s.facts || [])
+    if (f.type === 'Buff' && f.duration === 0 && f.status === s.name) {
+      const stat = textStat(f.description);
+      if (stat) out.push({ kind: 'passive', stat, val: +(AMT[s.name] || 0), src: s, srcKind: 'skill', text: f.description,
+        cond: { type: 'passive', key: s.name, label: 'while ' + s.name + ' is off cooldown' + (ctx.traits.some(x => /Written in Stone|passive bonuses while recharging/i.test(x.t.name + x.t.description)) ? ' (your traits keep it on during cooldown too)' : '') } });
+    }
+  return out;
+}
+function condActive(cond, wi) {
+  if (cond.and && !condActive(cond.and, wi)) return false;
+  switch (cond.type) {
+    case 'always': return true;
+    case 'weapon': return !!cond.auto;
+    case 'boon': return cond.key === 'Might' ? wi.might >= (cond.min || 1) : !!wi.boons[cond.key];
+    case 'state': return !!wi.states[cond.key];
+    case 'passive': return wi.sig[cond.key] !== false;
+  }
+  return false;
+}
+// every state key a condition (or its "and" part) depends on
+const condStates = c => c ? [...(c.type === 'state' ? [c.key] : []), ...condStates(c.and)] : [];
+const condBoons = c => c ? [...(c.type === 'boon' ? [c.key] : []), ...condBoons(c.and)] : [];
+function applyWhatIf(gear, effects, wi) {
+  const a = { ...gear.a, CritChance: 0 }, parts = {};
+  const push = (stat, val, label, kind) => { if (!val) return; a[stat] += val; (parts[stat] = parts[stat] || []).push({ label, val, kind }); };
+  effects.forEach(e => e.on = !e.petOnly && condActive(e.cond, wi));      // pet-only bonuses never change YOUR stats
+  (S.cur?.mods || []).forEach(m => m.on = condActive(m.cond, wi));
+  for (const e of effects) if (e.kind === 'crit' && e.on) push('CritChance', e.val, e.src.name + (e.cond.type !== 'always' ? ' (' + e.cond.label.replace('only ', '') + ')' : ''), 'trait');
+  for (const e of effects) if (e.kind === 'flat' && e.on) push(e.stat, e.cond.perStack ? e.val * wi.might : e.val, e.src.name + (e.cond.type !== 'always' ? ' (' + e.cond.label.replace('only ', '') + ')' : ''), 'trait');
+  const snap = { ...a };        // conversions read gear + runes + trait flat bonuses, never boons or signets (GW2 rule)
+  for (const e of effects) if (e.kind === 'conv' && e.on) { e.now = Math.round(snap[e.from] * e.val / 100); push(e.stat, e.now, `${e.src.name} (${e.val}% of your ${NAME[e.from]})`, 'trait'); }
+  for (const e of effects) if (e.kind === 'passive' && e.on) push(e.stat, e.val, e.src.name + ' passive', 'skill');
+  // "+X% to all stats" (Catalyst Elemental Empowerment) scales everything you have so far, boons excluded
+  const allPct = effects.filter(e => e.kind === 'allpct' && e.on).reduce((x, e) => x + e.val, 0);
+  if (allPct) { const base = { ...a };
+    for (const k of ['Power', 'Precision', 'Toughness', 'Vitality', 'CritDamage', 'ConditionDamage', 'ConditionDuration', 'Healing', 'BoonDuration'])
+      push(k, Math.round(base[k] * allPct / 100), `+${allPct}% all stats (${effects.filter(e => e.kind === 'allpct' && e.on).map(e => e.src.name).join(' + ')})`, 'trait'); }
+  if (wi.might) { push('Power', wi.might * 30, `Might ×${wi.might}`, 'boon'); push('ConditionDamage', wi.might * 30, `Might ×${wi.might}`, 'boon'); }
+  return { a, parts };
+}
+function statMeaning(stat, v, a) {
+  const s = v > 0 ? '+' : '';
+  switch (stat) {
+    case 'Precision': return `${s}${fmt(v / 21, 1)}% crit chance`;
+    case 'CritDamage': return `${s}${fmt(v / 15, 1)}% crit damage`;
+    case 'ConditionDuration': return `${s}${fmt(v / 15, 1)}% condition duration`;
+    case 'BoonDuration': return `${s}${fmt(v / 15, 1)}% boon duration`;
+    case 'Vitality': return `${s}${fmt(v * 10)} health`;
+    case 'Toughness': return `${s}${fmt(v)} armor`;
+    case 'Power': return `about ${s}${fmt(v / (a?.Power || 2000) * 100, 1)}% hit damage`;
+    case 'ConditionDamage': return 'conditions tick harder';
+    case 'Healing': return 'heals are stronger';
+  }
+  return '';
+}
+// Direction flags: who does what to whom. Used by checked notes and by the auto-reader.
+const DIR_LABEL = { self: 'YOU', foe: 'YOU → FOE', incoming: 'FOE → YOU', ally: 'YOU → ALLIES', pet: 'PET' };
+const DIR_TIP = { self: 'Something you do, or something you get', foe: 'Something you do to an enemy', incoming: 'Something an enemy does to you (not in your control)',
+  ally: 'Something you give to allies (you usually count as one)', pet: 'Something your pet does or gets' };
+const dirChip = d => d ? `<span class="dir dir-${d}" title="${DIR_TIP[d] || ''}">${DIR_LABEL[d] || d}</span>` : '';
+const CC_STATUS = /^(Fear|Taunt|Stun|Daze|Knockdown|Launch|Pull|Knockback|Float|Sink)$/;
+const CC_TEXT = /\b(stun|daze|knock ?(back|down)?|knocks?|launch|pull|fear|taunt|float|sink)/i;
+// Checked triggers: link each one to what in the current build can set it off.
+function noteTriggers(note, ctx, src, t) {
+  const sk = ctx.slotted;
+  return (note.triggers || []).map(g => {
+    const keys = (g.keys || []).map(k => k.toLowerCase());
+    let have = null, miss = 'nothing in this build does this';
+    switch (g.on) {
+      case 'skill_type': have = sk.filter(x => x.kind !== 'weapon' && keys.some(k => (x.s.categories || []).some(c => c.toLowerCase() === k) || plainTxt(x.s.description).toLowerCase().startsWith(k))).map(x => x.s.name);
+        miss = 'none slotted'; break;
+      case 'skill_slot': have = sk.filter(x => keys.includes(x.kind)).map(x => x.s.name); break;
+      case 'weapon_skill': have = keys.filter(k => ctx.weapons.includes(k)).map(k => k + ' equipped'); miss = 'not on weapon set ' + S.weaponSet; break;
+      case 'boon': if (g.dir === 'self' && !keys.includes('any')) have = [...new Set((g.keys || []).flatMap(k => srcNames(src[k])).filter(n => n !== t.name))]; break;
+      case 'condition': if (g.dir === 'foe') have = [...new Set((g.keys || []).flatMap(k => srcNames(src[k])).filter(n => n !== t.name))]; break;
+      case 'disable': have = sk.filter(x => CC_TEXT.test(plainTxt(x.s.description).replace(/break(s|ing)? [a-z ]*?stuns?|stun ?break|out of stuns?/gi, '')) ||(x.s.facts || []).some(f => f.type === 'Buff' && CC_STATUS.test(f.status || ''))).map(x => x.s.name);
+        miss = 'no crowd-control skill on this bar (pet skills may still do it)'; break;
+      case 'evade': case 'dodge': have = ['Dodge roll (V)', ...sk.filter(x => (x.s.facts || []).some(f => /^evade/i.test(f.text || ''))).map(x => x.s.name)]; break;
+    }
+    return { key: (g.keys || [g.on]).join('/'), label: g.text, dir: g.dir, have, miss, generic: have === null, checked: true };
+  });
+}
+// What sets a trait off, linked to the things in this build that can do it.
+function triggers(t, ctx, src) {
+  if (NOTES[t.id]) return noteTriggers(NOTES[t.id], ctx, src, t);
+  const raw = t.description || '', d = plainTxt(raw).toLowerCase(), out = [];
+  const names = list => list.filter(x => !x.off);
+  // ability types the game highlights, e.g. <c=@abilitytype>Signets</c>
+  for (const m of raw.matchAll(/<c=@abilitytype>([^<]+)<\/c>/g)) {
+    const term = m[1].toLowerCase().replace(/[.:]/g, '').trim().replace(/s$/, '');
+    if (out.some(o => o.key === term)) continue;
+    const hits = ctx.slotted.filter(x => x.kind !== 'weapon' && ((x.s.categories || []).some(cat => cat.toLowerCase().replace(/s$/, '') === term) || plainTxt(x.s.description).toLowerCase().startsWith(term)));
+    const mech = /familiar|shatter|shroud|attunement|virtue|tool belt|burst|steal|legend|pet|beast/.test(term);
+    out.push({ key: term, label: 'Using a ' + term + ' skill', dir: 'self', have: hits.map(h => h.s.name), mech });
+  }
+  for (const B of BOON_NAMES) { const b = B.toLowerCase();
+    if (new RegExp(`(when|whenever|after) you (gain|grant|apply|receive) [^.]*?\\b${b}|gaining ${b}|${b} grants|while (you have |under |under the effects of |affected by )${b}|you have ${b}`).test(d))
+      out.push({ key: B, label: (new RegExp(`${b} grants|while|you have ${b}`).test(d) ? 'Having ' : 'Gaining ') + B, dir: 'self', have: [...new Set(names(src[B] || []).map(x => x.name))], boon: true }); }
+  // "when you are inflicted with X" = an enemy does it to you, not something you do
+  const incomingClause = d.match(/(you are|you're|you get|you become) (inflicted|afflicted|affected) (with|by)[^.]*/)?.[0] || '';
+  for (const [C, rx] of Object.entries(COND_RX)) {
+    if (incomingClause && rx.test(incomingClause)) { out.push({ key: C, label: 'An enemy applies ' + C + ' to you', dir: 'incoming', have: null, generic: true }); continue; }
+    if (new RegExp(`(when|whenever|after) you [^.]*?${rx.source}`).test(d) && !(src[C] || []).some(x => x.name === t.name && /inflict/.test(d) && !new RegExp(`you ${rx.source}`).test(d)))
+      out.push({ key: C, label: 'Applying ' + C + ' to a foe', dir: 'foe', have: [...new Set(names(src[C] || []).filter(x => x.name !== t.name).map(x => x.name))] }); }
+  const gen = [[/critical hit|critically/, 'Landing a critical hit', 'foe'], [/\bdodge|evad/, 'Dodging / evading', 'self'], [/swap(ping)? weapons|weapon swap/, 'Swapping weapons', 'self'],
+    [/attunement|attuned/, 'Swapping or being in an attunement', 'self'], [/heal(ing)? skill/, 'Using your heal skill', 'self'], [/elite skill/, 'Using your elite skill', 'self'],
+    [/when (you are )?struck|struck while|when hit|are hit/, 'Getting hit', 'incoming'], [/below the health threshold|low health|health threshold/, 'Being at low health', 'self'],
+    [/stealth/, 'Entering stealth', 'self'], [/\bblock/, 'Blocking an attack', 'incoming'], [/combo|blast|leap|whirl/, 'Combo finishers', 'self'], [/\bkill|\bdefeat/, 'Defeating a foe', 'foe']];
+  for (const [rx, label, dir] of gen) if (rx.test(d)) {
+    let have = [];
+    if (label === 'Using your heal skill') have = ctx.slotted.filter(x => x.kind === 'heal').map(x => x.s.name);
+    if (label === 'Using your elite skill') have = ctx.slotted.filter(x => x.kind === 'elite').map(x => x.s.name);
+    out.push({ key: label, label, dir, have, generic: !have.length });
+  }
+  return out;
+}
+function triggerSummary(t, ctx) { const d = plainTxt(t.description); const m = d.match(/(when|whenever|after|while)[^.,]*/i); return m ? m[0] : ''; }
+// One line per effect. When the API repeats an effect with a different number, that's usually the
+// game-mode split, but the API doesn't say which value is PvE (the order varies by trait),
+// so it shows "10s (other mode: 8s)". Checked notes give the verified PvE value.
+function factLines(t, ctx) {
+  const groups = new Map();
+  const add = (key, val, render) => { if (!groups.has(key)) groups.set(key, { render, vals: [] }); const g = groups.get(key); if (!g.vals.includes(val)) g.vals.push(val); };
+  const cnt = f => (f.apply_count > 1 ? '×' + f.apply_count + ' ' : '') + (f.duration ? 'for ' + f.duration + 's' : '');
+  for (const f of t.facts || []) {
+    if (f.type === 'Buff' && f.status) {
+      const verb = isBoon(f.status) ? 'Gives' : condName(f.status) ? 'Inflicts' : 'Applies';
+      const tail = verb === 'Applies' && f.description ? ': ' + clean(f.description) : '';
+      add('B|' + f.status, cnt(f), v => `${verb} <b>${esc(f.status)}</b> ${v}${tail}`);
+    } else if (f.type === 'PrefixedBuff') {
+      const pre = f.prefix?.status || '', sk = ctx.byName.get(pre.toLowerCase()), util = /<c=@abilitytype>/.test(f.prefix?.description || '');
+      add('P|' + pre + '|' + f.status, cnt(f), v => `<span class="${!sk && util ? 'off' : ''}">${esc(pre)} → <b>${esc(f.status)}</b> ${v}${!sk && util ? ' <i>(not slotted)</i>' : ''}</span>`);
+    } else if (f.type === 'Percent') add('%|' + f.text, f.percent + '%', v => `${esc(f.text)}: <b>${v}</b>`);
+    else if (f.type === 'Recharge') add('R', f.value + 's', v => `Internal cooldown: <b>${v}</b>`);
+    else if (f.type === 'Time') add('T|' + f.text, f.duration + 's', v => `${esc(f.text)}: <b>${v}</b>`);
+    else if (f.type === 'Number') add('N|' + f.text, String(f.value), v => `${esc(f.text)}: <b>${v}</b>`);
+    else if (f.type === 'AttributeAdjust' && /heal|barrier|siphon/i.test(f.text || '')) add('H|' + f.text, fmt(f.value), v => `${esc(f.text)}: <b>${v}</b>`);
+  }
+  return [...groups.values()].map(g => {
+    if (g.vals.length === 1) return g.render(g.vals[0]);
+    return g.render(g.vals[0]) + ` <span class="muted">(other mode${g.vals.length > 2 ? 's' : ''}: ${g.vals.slice(1).join(', ')})</span>`;
+  });
+}
+// Checked effect lines with direction chips
+function noteEffectLines(note, ctx, wi) {
+  return (note.effects || []).map(e => {
+    const v = ctx.pvp && e.pvp != null ? e.pvp : e.pct;
+    let txt = esc(e.text);
+    if (e.pct != null && ctx.pvp && e.pvp != null) txt = txt.replace(String(Math.abs(e.pct)) + '%', Math.abs(e.pvp) + '%');
+    const alt = e.pvp != null && e.pvp !== e.pct ? ` <span class="muted">(${ctx.pvp ? 'PvE' : 'PvP/WvW'}: ${Math.abs(ctx.pvp ? e.pct : e.pvp)}%)</span>` : '';
+    const cond = e.when && e.when.type !== 'always' ? noteCond(e.when, ctx) : null;
+    const badge = e.pct != null && ['strike_out', 'condi_out', 'strike_in', 'condi_in', 'duration'].includes(e.tag)
+      ? ` <span class="badge ${condActive(cond || { type: 'always' }, wi) ? 'on' : 'off'}">${condActive(cond || { type: 'always' }, wi) ? 'on in What-if' : 'off in What-if'}</span>` : '';
+    return `${dirChip(e.dir)} ${txt}${alt}${cond ? ` · <span class="condt">${esc(cond.label)}</span>` : ''}${badge}`;
+  });
+}
+
+/* ===================== what-if, trait cards, boon map ===================== */
+function refreshWI() { $('#wiTable').innerHTML = wiTable(); $('#traitCards').innerHTML = traitPanel(); }
+function srcNames(list) { return [...new Set((list || []).filter(x => !x.off).map(x => x.name))]; }
+function wiControls() {
+  const { effects, wi, src, mods } = S.cur;
+  const conds = [...effects.filter(e => !e.petOnly).map(e => e.cond), ...mods.map(m => m.cond)];
+  const boonKeys = [...new Set(['Fury', ...conds.flatMap(condBoons).filter(k => k !== 'Might')])];
+  const states = [...new Set(conds.flatMap(condStates))].sort();
+  const fromTip = B => { const n = srcNames(src[B]); return n.length ? 'Your build gets ' + B + ' from: ' + n.join(', ') : 'Nothing in this build gives ' + B; };
+  return `<div class="wi-row">
+      <label class="might">Might <input type="range" min="0" max="25" value="${wi.might}" id="wiMight" aria-label="Might stacks"> <b id="wiMightN">${wi.might}</b>/25</label>
+      ${boonKeys.map(B => `<button class="tog ${wi.boons[B] ? 'on' : ''}" data-boon="${B}" title="${esc(fromTip(B))}">${B}</button>`).join('')}
+      ${states.map(k => `<button class="tog ${wi.states[k] ? 'on' : ''}" data-state="${esc(k)}">${esc(k)}</button>`).join('')}
+      <span class="presets"><button class="ghost" data-preset="none">No boons</button><button class="ghost" data-preset="full">25 Might + Fury</button></span>
+    </div>
+    ${effects.filter(e => e.kind === 'passive').map(e => `<div class="wi-row plain"><label><input type="checkbox" data-sig="${esc(e.src.name)}" ${wi.sig[e.src.name] !== false ? 'checked' : ''}> <b>${esc(e.src.name)}</b> passive (${esc(plainTxt(e.text))})</label>
+      <label>amount <input type="number" class="amt" data-amt="${esc(e.src.name)}" value="${AMT[e.src.name] || ''}" placeholder="?" min="0" step="10"></label>
+      ${AMT[e.src.name] ? '' : '<span class="muted">The API doesn\'t include this number. Hover the skill in game and type it here.</span>'}</div>`).join('')}
+    ${effects.filter(e => e.cond.type === 'weapon' && !e.petOnly).map(e => `<div class="wi-row plain">${esc(e.src.name)}: +${e.val} ${NAME[e.stat]} ${esc(e.cond.label)}: ${e.cond.auto ? '<b class="ok">you are (weapon set ' + S.weaponSet + ')</b>' : 'you are not on weapon set ' + S.weaponSet}</div>`).join('')}`;
+}
+function wiTable() {
+  const { c, s, effects, wi } = S.cur;
+  const r = applyWhatIf(s, effects, wi), a = r.a, g = s.a;
+  const fury = wi.boons.Fury ? (S.mode === 'pvp' ? 20 : 25) : 0;
+  const crit = 5 + (a.Precision - 1000) / 21 + fury + a.CritChance, critDmg = 150 + a.CritDamage / 15;
+  (r.parts.CritChance || []).forEach(p => (r.parts.Precision = r.parts.Precision || []).push({ ...p, label: p.label, val: p.val, pct: true }));
+  const d = derive(c, { a, extra: s.extra }, S.mode);
+  const mods = S.cur.mods, onMods = mods.filter(m => m.on);
+  const durMods = onMods.filter(m => m.tag === 'duration');
+  d.condiDur += durMods.reduce((x, m) => x + m.pct, 0);
+  const avg = 1 + Math.min(Math.max(crit, 0), 100) / 100 * (critDmg / 100 - 1);
+  const ROWS = [['Power', 'Power', `hits ×${fmt(a.Power / g.Power, 2)} as hard as gear alone`],
+    ['Precision', 'Precision', `<b>${fmt(Math.min(crit, 100), 1)}%</b> crit chance${fury || a.CritChance ? ' (incl.' + (fury ? ' +' + fury + '% Fury' : '') + (a.CritChance ? ' +' + a.CritChance + '% from traits' : '') + ')' : ''}${crit > 100 ? ' <span class="warnc">' + fmt(crit - 100, 1) + '% over the cap is wasted</span>' : ''}`],
+    ['Ferocity', 'CritDamage', `crits deal <b>${fmt(critDmg, 1)}%</b>`], ['Condition Damage', 'ConditionDamage', `conditions tick ×${fmt(a.ConditionDamage ? (a.ConditionDamage + 1000) / (g.ConditionDamage + 1000) : 1, 2)} vs gear (rough)`],
+    ['Expertise', 'ConditionDuration', `+${fmt(d.condiDur, 1)}% condition duration${durMods.length ? ' (incl. ' + durMods.map(m => '+' + m.pct + '% ' + esc(m.src.name)).join(', ') + ')' : ''}`], ['Concentration', 'BoonDuration', `+${fmt(d.boonDur, 1)}% boon duration`],
+    ['Healing Power', 'Healing', `Regeneration ${fmt(130 + a.Healing * .125)}/s`], ['Toughness', 'Toughness', `${fmt(d.armor)} armor`], ['Vitality', 'Vitality', `${fmt(d.hp)} health`]];
+  const sum = (k, kinds) => (r.parts[k] || []).filter(p => kinds.includes(p.kind)).reduce((x, p) => x + p.val, 0);
+  return `<table class="wi"><thead><tr><th>Stat</th><th class="num">Gear</th><th class="num">Traits</th><th class="num">Boons</th><th class="num">Total</th><th>Means</th></tr></thead><tbody>
+    ${ROWS.map(([lab, k, mean]) => { const parts = r.parts[k] || [], pts = parts.filter(p => !p.pct);
+      const t = pts.filter(p => p.kind !== 'boon').reduce((x, p) => x + p.val, 0), b = pts.filter(p => p.kind === 'boon').reduce((x, p) => x + p.val, 0);
+      return `<tr class="${parts.length ? 'chg' : ''}"><td><b>${lab}</b>${parts.length ? `<div class="src">${parts.map(p => `<div><span class="k-${p.kind}">+${fmt(p.val)}${p.pct ? '% crit chance' : ''}</span> ${esc(p.label)}</div>`).join('')}</div>` : ''}</td>
+        <td class="num">${fmt(g[k])}</td><td class="num k-trait">${t ? '+' + fmt(t) : ''}</td><td class="num k-boon">${b ? '+' + fmt(b) : ''}</td><td class="num big">${fmt(a[k])}</td><td class="plain">${mean}</td></tr>`; }).join('')}
+    </tbody></table>
+    <p class="plain">Average hit compared with a non-crit: <b>×${fmt(avg, 2)}</b> here, ×${fmt(S.cur.gearAvg, 2)} from gear alone with no Fury.</p>
+    ${modsBlock(mods)}`;
+}
+// Damage modifiers don't change stats, they multiply the damage. GW2 multiplies separate sources together.
+function modsBlock(mods) {
+  if (!mods.length) return '';
+  const G = [['strike_out', 'Your strike (hit) damage'], ['condi_out', 'Your condition damage'], ['strike_in', 'Strike damage you take'], ['condi_in', 'Condition damage you take']];
+  const rows = G.map(([tag, title]) => {
+    const list = mods.filter(m => m.tag === tag); if (!list.length) return '';
+    const mult = list.filter(m => m.on).reduce((x, m) => x * (1 + m.pct / 100), 1);
+    return `<div class="modg"><div><b>${title}</b> <span class="${mult === 1 ? 'muted' : tag.endsWith('_in') ? 'ok' : 'k-boon'}">×${fmt(mult, 3)} right now</span></div>
+      ${list.map(m => `<div class="${m.on ? '' : 'off'}">${m.pct > 0 ? '+' : ''}${m.pct}% <b>${esc(m.src.name)}</b> · <span class="${m.cond.type === 'always' ? 'muted' : 'condt'}">${esc(m.cond.label)}</span></div>`).join('')}</div>`;
+  }).join('');
+  return rows ? `<h3 class="modh">Damage modifiers from your traits <span class="plain">(checked traits only; multiply with each other)</span></h3>${rows}` : '';
+}
+function statLine(e, a, gearA) {
+  let main;
+  if (e.kind === 'conv') { const now = e.on ? e.now : Math.round(gearA[e.from] * e.val / 100);
+    main = `<b>${e.val}% of your ${NAME[e.from]} → ${NAME[e.stat]}</b> = +${fmt(now)} right now (${statMeaning(e.stat, now, a)})`; }
+  else if (e.kind === 'crit') main = `<b>+${e.val}% crit chance</b> (= ${fmt(e.val * 21)} Precision worth)`;
+  else if (e.kind === 'allpct') main = `<b>+${e.val}% to all your stats</b> (e.g. +${fmt(gearA.Power * e.val / 100)} Power, +${fmt(gearA.Precision * e.val / 100)} Precision)`;
+  else if (e.kind === 'passive') main = `<b>+${e.val || '?'} ${NAME[e.stat]}</b>${e.val ? ' = ' + statMeaning(e.stat, e.val, a) : ''}`;
+  else if (e.cond.perStack) main = `<b>+${fmt(e.val)} ${NAME[e.stat]} per stack of Might</b> (at 25 stacks: +${fmt(e.val * 25)}, ${statMeaning(e.stat, e.val * 25, a)})`;
+  else main = `<b>+${fmt(e.val)} ${NAME[e.stat]}</b> = ${statMeaning(e.stat, e.val, a)}`;
+  const alt = e.alt == null || e.alt === e.val ? '' : e.altUnknown ? ` <span class="muted">(other game mode: ${e.alt})</span>`
+    : ` <span class="muted">(${S.mode === 'pvp' ? 'PvE' : 'PvP/WvW'}: ${e.alt})</span>`;
+  if (e.petOnly) return `<div>${dirChip('pet')} ${main}${alt} · <span class="muted">pet only, doesn't change your stats</span></div>`;
+  return `<div>${main}${alt} · <span class="${e.cond.type === 'always' ? 'muted' : 'condt'}">${esc(e.cond.label)}</span> <span class="badge ${e.on ? 'on' : 'off'}">${e.on ? 'on in What-if' : 'off in What-if'}</span></div>`;
+}
+// "Only affects canine pets": which of the build's land pets are in the families a trait names.
+function petFamLine(fams, pets) {
+  const head = `Only affects <b>${fams.join(', ')}</b> pets.`;
+  if (!pets.length) return head;
+  const yes = pets.filter(p => fams.includes(p.family));
+  return `${head} ${pets.map(p => `<span class="${fams.includes(p.family) ? 'ok' : 'muted'}">${esc(petName(p))} (${esc(p.family || '?')}) ${fams.includes(p.family) ? '✓' : '✗'}</span>`).join(' · ')}`
+    + (yes.length ? '' : ` <span class="warnc">← neither of your pets, so this part does nothing</span>`);
+}
+const whereTag = list => { const w = [...new Set(list.map(p => p.where))];
+  return w.length > 1 ? ' <span class="muted">some amphibious</span>' : w[0] !== 'terrestrial' ? ` <span class="muted">${esc(w[0])}</span>` : ''; };
+const petName = p => (p.name || '').replace(/^Juvenile /, '');
+// Pets line under Skills: family + Soulbeast archetype for each slotted pet, and the full family list for reference.
+function petsBlock(ids) {
+  const pets = ids.filter(Boolean).map(id => S.pets[id] || { name: String(id) });
+  const line = pets.map(p => `<b>${esc(petName(p))}</b>${p.family ? ` <span class="muted">${esc(p.family)} family · ${esc(p.archetype)}</span>` : ''}`).join(' / ');
+  const all = Object.values(S.pets).filter(p => p.family);
+  if (!all.length) return `<p class="plain">Pets: ${line}</p>`;
+  const fams = [...new Set(all.map(p => p.family))].map(f => ({ f, list: all.filter(p => p.family === f) })).sort((x, y) => y.list.length - x.list.length || x.f.localeCompare(y.f));
+  const traitsFor = f => Object.entries(PET_FAM).filter(([, fs]) => fs.includes(f)).map(([id]) => S.traits[id]?.name).filter(Boolean);
+  return `<p class="plain">Pets: ${line}</p>
+    <details class="petfam"><summary class="plain">All pets by family (what traits mean by "canine", "feline", "avian"…)</summary>
+    <p class="plain">Family is what traits check. Archetype only matters for Soulbeast (stats while merged, and the F3 skill). Families with one pet are expansion pets that no family trait affects.</p>
+    <table><tr><th>Family</th><th>Pets <span class="muted">(archetype)</span></th><th>Traits that name it</th></tr>
+    ${fams.map(({ f, list }) => `<tr><td><b>${esc(f)}</b>${whereTag(list)}</td>
+      <td>${list.map(p => `${ids.includes(p.id) ? '<b class="ok">' : ''}${esc(petName(p))}${ids.includes(p.id) ? '</b>' : ''} <span class="muted">(${esc(p.archetype)})</span>`).join(', ')}</td>
+      <td>${traitsFor(f).map(esc).join(', ') || '<span class="muted">—</span>'}</td></tr>`).join('')}</table></details>`;
+}
+function traitPanel() {
+  const { ctx, effects, wi, s, trig } = S.cur;
+  const a = applyWhatIf(s, effects, wi).a;
+  const specs = [];
+  for (const x of ctx.traits) { let g = specs.find(z => z.spec.id === x.spec.id); if (!g) specs.push(g = { spec: x.spec, maj: [], min: [] }); (x.minor ? g.min : g.maj).push(x); }
+  const card = x => {
+    const t = x.t, note = NOTES[t.id], tg = trig.get(t.id) || [], raw = factLines(t, ctx), st = effects.filter(e => e.src === t);
+    const does = note ? noteEffectLines(note, ctx, wi) : raw;
+    if (x.minor && !tg.length && !does.length && !st.length && !note) return '';
+    const linked = g => g.generic || g.mech || g.have == null ? '' : g.have.length
+      ? ` <span class="ok">← ${g.have.slice(0, 6).map(esc).join(', ')}${g.have.length > 6 ? ' +' + (g.have.length - 6) + ' more' : ''}</span>` : ` <span class="warnc">← ${esc(g.miss || 'nothing in this build does this')}</span>`;
+    return `<div class="tc ${x.minor ? 'minor' : ''}"><div class="tc-h"><img src="${t.icon}" alt=""><div><b>${esc(t.name)}</b> <span class="tag">${x.minor ? 'minor, always on' : ['Adept', 'Master', 'Grandmaster'][x.tier]}</span>
+        ${note ? '<span class="tag chk" title="Hand-checked against the game data and the wiki">checked</span>' : '<span class="tag" title="Read automatically from the trait text, may be wrong">auto-read</span>'}
+        ${note ? `<div class="sum">${esc(note.summary)}</div><div class="d">In game: ${clean(t.description)}</div>` : `<div class="d">${clean(t.description)}</div>`}</div></div>
+      ${tg.length ? `<div class="tc-r"><span class="lbl when">WHEN</span><div>${tg.map(g => `<div>${dirChip(g.dir)} ${esc(g.label)}${linked(g)}</div>`).join('')}</div></div>` : ''}
+      ${does.length ? `<div class="tc-r"><span class="lbl does">DOES</span><div>${does.map(l => `<div>${l}</div>`).join('')}</div></div>` : ''}
+      ${st.length ? `<div class="tc-r"><span class="lbl stats">STATS</span><div>${st.map(e => statLine(e, a, s.a)).join('')}</div></div>` : ''}
+      ${PET_FAM[t.id] ? `<div class="tc-r"><span class="lbl pets">PETS</span><div>${petFamLine(PET_FAM[t.id], S.cur.pets)}</div></div>` : ''}
+      ${note?.notes ? `<div class="tc-n">${esc(note.notes)}</div>` : ''}
+      ${note && raw.length ? `<details class="raw"><summary>Game data (API)</summary>${raw.map(l => `<div>${l}</div>`).join('')}</details>` : ''}
+    </div>`;
+  };
+  return `<div class="tcols">${specs.map(g => `<div><div class="spec-h"><img src="${g.spec.icon}" alt=""><b>${esc(g.spec.name)}</b>${g.spec.elite ? '<span class="tag">elite spec</span>' : ''}</div>
+    ${g.maj.map(card).join('')}<details><summary class="plain">Minor traits (always on)</summary>${g.min.map(card).join('') || '<p class="plain">Nothing measurable.</p>'}</details></div>`).join('')}</div>`;
+}
+function boonPanel() {
+  const { src, effects, ctx, trig, mods } = S.cur;
+  const usedBy = B => {
+    const u = [];
+    for (const e of effects) if (!e.petOnly && e.cond.type === 'boon' && e.cond.key === B) u.push(`${esc(e.src.name)}: +${e.val}${e.kind === 'crit' ? '% crit chance' : ' ' + NAME[e.stat]} while you have it`);
+    for (const m of mods) if (m.cond.type === 'boon' && m.cond.key === B) u.push(`${esc(m.src.name)}: ${m.pct > 0 ? '+' : ''}${m.pct}% ${m.tag.startsWith('strike') ? 'strike' : 'condition'} damage ${m.tag.endsWith('_in') ? 'taken' : ''} while you have it`);
+    for (const x of ctx.traits) if ((trig.get(x.t.id) || []).some(g => g.key === B && g.dir === 'self') && !effects.some(e => e.src === x.t && e.cond.key === B) && !mods.some(m => m.src === x.t && m.cond.key === B))
+      u.push(`${esc(x.t.name)} triggers on it`);
+    return u;
+  };
+  const group = list => { const m = new Map(); for (const x of list) { const k = x.name + '|' + x.slot; if (!m.has(k)) m.set(k, { ...x, n: x.n, durs: new Set() }); m.get(k).durs.add(x.dur); } return [...m.values()]; };
+  const boons = BOON_NAMES.map(B => ({ B, list: group(src[B] || []), used: usedBy(B) })).filter(x => x.list.length || x.used.length)
+    .sort((p, q) => (q.used.length - p.used.length) || (q.list.filter(x => !x.off).length - p.list.filter(x => !x.off).length));
+  const conds = Object.keys(COND_RX).map(C => ({ C, n: srcNames(src[C]).length, names: srcNames(src[C]) })).filter(x => x.n);
+  return boons.map(({ B, list, used }) => `<div class="bc"><div class="bc-h"><b>${B}</b> <span class="plain">${BOON_PLAIN[B]}</span></div>
+      ${used.length ? `<div class="used">Powers: ${used.join(' · ')}</div>` : ''}
+      ${list.length ? `<ul>${list.map(x => `<li class="${x.off ? 'off' : ''}"><b>${esc(x.name)}</b> <span class="muted">${esc(x.slot)}</span> → ${x.n > 1 ? x.n + ' stacks, ' : ''}${[...x.durs].filter(v => v).map(v => v + 's').join(' / ') || 'on use'}${x.via ? ` <span class="muted">thanks to ${esc(x.via)}</span>` : ''}${x.off ? ' <i>(not slotted)</i>' : ''}</li>`).join('')}</ul>`
+        : '<div class="warnc">Nothing in this build gives this. You\'d need allies or a different skill.</div>'}
+    </div>`).join('') +
+    (conds.length ? `<div class="bc"><div class="bc-h"><b>Conditions you inflict</b></div><ul>${conds.map(x => `<li><b>${x.C}</b> <span class="muted">from ${x.names.slice(0, 5).map(esc).join(', ')}${x.n > 5 ? ' +' + (x.n - 5) + ' more' : ''}</span></li>`).join('')}</ul></div>` : '');
+}
+
 /* ===================== render character ===================== */
 function renderChar() {
   const c = S.sel;
@@ -382,6 +899,18 @@ function renderChar() {
   const d = derive(c, s, S.mode);
   const a = s.a; const lean = leanOf(a);
   const fs = findings(c, eq, s, d, bt.build, S.mode);
+  const ctx = buildCtx(c, bt, eq, S.weaponSet, S.mode);
+  const src = buildSources(ctx);
+  const effects = statEffects(ctx);
+  const wi = S.wi[c.name] = S.wi[c.name] || { might: 0, boons: {}, states: {}, sig: {} };
+  const trig = new Map(ctx.traits.map(x => [x.t.id, triggers(x.t, ctx, src)]));
+  const mods = modEffects(ctx);
+  S.cur = { c, s, effects, ctx, src, wi, trig, mods, gearAvg: d.avgHit, pets: (bt.build.pets?.terrestrial || []).filter(Boolean).map(p => S.pets[p]).filter(Boolean) };
+  const needs = new Map();
+  for (const e of [...effects.filter(e => !e.petOnly), ...mods]) if (e.cond.type === 'boon' && e.cond.key !== 'Might' && !(src[e.cond.key] || []).some(x => !x.off && x.name !== e.src.name))
+    needs.set(e.src.name + e.cond.key, { name: e.src.name, B: e.cond.key });
+  for (const { name, B } of needs.values())
+    fs.push({ lvl: 'warn', title: `${esc(name)} needs ${B}, but nothing in this build gives it`, body: `Its bonus only works while you have ${B}. Right now you'd depend on allies (or the other weapon set) for it.` });
   const tabName = (t, i) => esc(t.name || ('Tab ' + t.tab)) + (t.is_active ? ' (in use)' : '');
 
   const rows = [
@@ -398,21 +927,11 @@ function renderChar() {
   const leanBar = `<div class="lean">${[['power','--power'],['condi','--condi'],['tank','--tank'],['support','--support']].map(([k,v]) => `<i style="width:${lean[k]*100}%;background:var(${v})"></i>`).join('')}</div>
     <div class="legend"><span><b style="background:var(--power)"></b>Power ${Math.round(lean.power*100)}%</span><span><b style="background:var(--condi)"></b>Condition ${Math.round(lean.condi*100)}%</span><span><b style="background:var(--tank)"></b>Defense ${Math.round(lean.tank*100)}%</span><span><b style="background:var(--support)"></b>Support ${Math.round(lean.support*100)}%</span></div>`;
 
-  const specHtml = bt.build.specializations.filter(sp => sp.id).map(sp => {
-    const S_ = S.specs[sp.id]; if (!S_) return '';
-    const minors = S_.minor_traits.map(t => S.traits[t]).filter(Boolean);
-    const majors = sp.traits.map(t => S.traits[t]);
-    return `<div class="spec"><img class="sp" src="${S_.icon}" alt=""><div><div class="big">${esc(S_.name)}${S_.elite ? '<span class="tag">elite spec</span>' : ''}</div>
-      ${majors.map((t,i) => t ? `<div class="trait"><img src="${t.icon}" alt=""><div><b>${esc(t.name)}</b> <span class="tag">${['Adept','Master','Grandmaster'][i]}</span><div class="d">${clean(t.description)}</div></div></div>` : `<div class="trait muted">— no ${['Adept','Master','Grandmaster'][i]} trait picked —</div>`).join('')}
-      <details><summary class="plain">Always-on minor traits (${minors.length})</summary>${minors.map(t => `<div class="trait"><img src="${t.icon}" alt=""><div><b>${esc(t.name)}</b><div class="d">${clean(t.description)}</div></div></div>`).join('')}</details>
-    </div></div>`;
-  }).join('');
-
   const sk = bt.build.skills;
   const skillCard = (id, k) => { const x = S.skills[id]; return x ? `<div class="skill"><img src="${x.icon}" alt=""><div class="k">${k}</div><b>${esc(x.name)}</b><div class="d">${clean(x.description)}</div></div>` : `<div class="skill muted"><div class="k">${k}</div>empty</div>`; };
   let extraSkills = '';
   if (bt.build.legends?.some(Boolean)) extraSkills = `<p class="plain">Legends: ${bt.build.legends.filter(Boolean).map(l => esc(S.skills[S.legends[l]?.swap]?.name || l)).join(' / ')}</p>`;
-  if (bt.build.pets?.terrestrial?.some(Boolean)) extraSkills = `<p class="plain">Pets: ${bt.build.pets.terrestrial.filter(Boolean).map(p => esc(S.pets[p]?.name || p)).join(' / ')}</p>`;
+  if (bt.build.pets?.terrestrial?.some(Boolean)) extraSkills = petsBlock(bt.build.pets.terrestrial);
 
   const gearRows = GEAR_SLOTS.concat(['WeaponA1','WeaponA2','WeaponB1','WeaponB2']).map(sl => {
     const e = eq.find(x => x.slot === sl);
@@ -433,6 +952,7 @@ function renderChar() {
   $('#charview').innerHTML = `
   <div class="panel">
     <h2><span style="color:${PROF_COLOR[c.profession]}">${esc(c.name)}</span> <span class="sub">Level ${c.level} ${c.race} ${c.profession} · ${Math.round(c.age/3600)} h played</span></h2>
+    <p class="plain" style="margin:-4px 0 10px">${GD ? `Game data: build ${esc(GD.meta.game_build)}, saved ${esc(GD.meta.fetched_at)} · ${ctx.traits.filter(x => NOTES[x.t.id]).length}/${ctx.traits.length} traits in this build hand-checked` : 'Game data: live from the API (data/gw2data.js not found)'}</p>
     <div class="controls">
       <label>Build template <select id="selBuild">${c.build_tabs.map(t => `<option value="${t.tab}" ${t.tab===bt.tab?'selected':''}>${tabName(t)}</option>`).join('')}</select></label>
       <label>Equipment template <select id="selEq">${(c.equipment_tabs||[]).map(t => `<option value="${t.tab}" ${t.tab===S.eqTab?'selected':''}>${tabName(t)}</option>`).join('')}</select></label>
@@ -442,13 +962,15 @@ function renderChar() {
     ${S.mode==='pvp' ? '<div class="banner">PvP mode: the stats below show your PvE gear, which PvP ignores. Fury is 20% crit here instead of 25%.</div>' : ''}
   </div>
   <div class="grid2">
-    <div class="panel"><h2>Your stats in plain English <span class="sub">from gear, runes and infusions only</span></h2>
+    <div class="panel"><h2>What-if stats <span class="sub">gear + traits + the boons you switch on</span></h2>
+      <div id="wiCtl">${wiControls()}</div>
+      <div id="wiTable">${wiTable()}</div>
+      <details><summary class="plain">Gear-only stats, explained</summary>
       <table><thead><tr><th>Stat</th><th class="num">Points</th><th>What it means for you</th></tr></thead><tbody>
       ${rows.map(r => `<tr><td><b>${r[0]}</b><div class="plain">${r[2]}</div></td><td class="num big">${fmt(r[1])}</td><td>${r[3]}<div class="bar"><i style="width:${Math.max(0,Math.min(1,r[4]))*100}%"></i></div></td></tr>`).join('')}
       <tr><td><b>Agony Resistance</b><div class="plain">Fractals only.</div></td><td class="num big">${a.AgonyResistance}</td><td>${a.AgonyResistance >= 150 ? 'enough for any fractal' : 'aim for ~150 for Tier 4 fractals'}</td></tr>
-      </tbody></table>
-      <p class="plain">Average hit vs a non-crit: <b>×${fmt(d.avgHit,2)}</b> without Fury, <b>×${fmt(d.avgHitFury,2)}</b> with Fury. (Crit chance × extra crit damage, rolled into one number.)<br>
-      Not included: trait bonuses, food, utility consumables and boons like Might, so your in-game Hero panel will read higher. This page shows what your <i>gear</i> gives.</p>
+      </tbody></table></details>
+      <p class="plain">Not included: food, utility consumables, relic and sigil effects, and boons other than Might and Fury, so the in-game Hero panel can differ.</p>
     </div>
     <div>
       <div class="panel"><h2>What your gear is built for</h2>${leanBar}
@@ -458,14 +980,31 @@ function renderChar() {
       </div>
     </div>
   </div>
+  <div class="panel"><h2>How your traits work <span class="sub">WHEN it triggers → what it DOES → how it changes your STATS. Toggle boons in What-if to see bonuses switch on.</span></h2>
+    <div id="traitCards">${traitPanel()}</div></div>
   <div class="grid2">
-    <div class="panel"><h2>Traits <span class="sub">your three specializations</span></h2>${specHtml}</div>
+    <div class="panel"><h2>Where your boons come from <span class="sub">active weapon set ${S.weaponSet} + slotted skills + traits</span></h2>${boonPanel()}</div>
     <div class="panel"><h2>Skills</h2><div class="skills">${skillCard(sk.heal,'Heal')}${sk.utilities.map(u => skillCard(u,'Utility')).join('')}${skillCard(sk.elite,'Elite')}</div>${extraSkills}
       ${runeTxt ? `<h2 style="margin-top:16px">Rune bonuses</h2>${runeTxt}` : ''}</div>
   </div>
   <div class="panel gear"><h2>Gear <span class="sub">greyed weapons = the other weapon set</span></h2>
     <table><thead><tr><th>Slot</th><th>Item</th><th>Stats</th><th>Upgrades / infusions</th></tr></thead><tbody>${gearRows}</tbody></table></div>`;
 
+  const ctl = $('#wiCtl');
+  ctl.oninput = e => { if (e.target.id === 'wiMight') { wi.might = +e.target.value; $('#wiMightN').textContent = wi.might; refreshWI(); } };
+  ctl.onchange = e => {
+    const t = e.target;
+    if (t.dataset.sig !== undefined) { wi.sig[t.dataset.sig] = t.checked; refreshWI(); }
+    if (t.dataset.amt !== undefined) { AMT[t.dataset.amt] = +t.value || 0; saveAmt(); S.cur.effects.filter(x => x.kind === 'passive' && x.src.name === t.dataset.amt).forEach(x => x.val = AMT[t.dataset.amt]); refreshWI(); }
+  };
+  ctl.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.boon) wi.boons[b.dataset.boon] = !wi.boons[b.dataset.boon];
+    else if (b.dataset.state) wi.states[b.dataset.state] = !wi.states[b.dataset.state];
+    else if (b.dataset.preset === 'none') { wi.might = 0; wi.boons = {}; }
+    else if (b.dataset.preset === 'full') { wi.might = 25; wi.boons.Fury = true; }
+    ctl.innerHTML = wiControls(); refreshWI();
+  };
   $('#selBuild').onchange = e => { S.buildTab = +e.target.value; renderChar(); };
   $('#selEq').onchange = e => { S.eqTab = +e.target.value; renderChar(); };
   $('#segW').onclick = e => { const b = e.target.closest('button'); if (b) { S.weaponSet = b.dataset.v; renderChar(); } };
@@ -572,7 +1111,7 @@ async function renderCheat() {
     <div class="card"><h3>PvP (sPvP)</h3><p>Your gear doesn't matter. In the PvP build panel you choose one <b>amulet</b> (a stat bundle), one rune and sigils. Everyone is equal; traits, skills and how you play decide. Fury gives 20% crit here.</p></div>
   </div>`;
   try {
-    comboCache = comboCache || await api('itemstats', { ids:'all' });
+    comboCache = comboCache || (GD ? Object.values(GD.itemstats) : await api('itemstats', { ids:'all' }));
     const seen = new Set(); const rows = [];
     for (const c of comboCache) {
       if (!c.name || c.attributes.length < 2 || seen.has(c.name)) continue; seen.add(c.name);
@@ -593,6 +1132,7 @@ document.querySelector('nav').onclick = e => {
   $('#tab-builds').hidden = b.dataset.tab !== 'builds'; $('#tab-cheat').hidden = b.dataset.tab !== 'cheat';
   if (b.dataset.tab === 'cheat') renderCheat();
 };
+if (location.hash === '#cheat') document.querySelector('nav button[data-tab="cheat"]').click();
 $('#load').onclick = load;
 $('#key').onkeydown = e => { if (e.key === 'Enter') load(); };
 let saved = window.GW2_API_KEY || '';

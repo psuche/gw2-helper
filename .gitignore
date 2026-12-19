@@ -4,3 +4,6 @@ apikey.local.js
 
 # Local editor/preview config
 .claude/
+
+# Python bytecode
+__pycache__/

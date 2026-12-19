@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GW2 Story So Far</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friend retelling the story by the fire. Plain words, no wiki-speak, "you" is the Commander.
+   IDEA: an audiobook you can also skim mid-mission. Every chapter opens with "Why you're here".
+   COLOUR and TYPE: same Mists plum ground as the cheat sheet; Scarlet's crimson accent, gold for "why", teal for
+   "meanwhile" (2013 content you can't replay). Cinzel titles, Alegreya for story text, Alegreya Sans for UI.
+   LAYOUT: header, chapter list on the left (folds away on phones), story in the middle, narrator bar pinned below. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f7f5fa,#17121f);--panel:light-dark(#ffffff,#211a2c);--panel2:light-dark(#f1edf6,#2a2237);
+  --line:light-dark(#e2dceb,#352b45);--ink:light-dark(#1d1726,#efe9f6);--mute:light-dark(#5f566e,#a99fba);
+  --accent:light-dark(#b0223b,#f2667a);--why:light-dark(#8d6100,#e9b54a);--whybg:light-dark(#fbf4e2,#2c2414);
+  --gap:light-dark(#1d756f,#56c3b9);--gapbg:light-dark(#eef8f6,#15282a);
+  --hl:light-dark(#ffe9a8,#4a3b12);--hlink:light-dark(#1d1726,#fff6dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance;margin:0}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+
+/* header */
+.top{display:flex;gap:14px;flex-wrap:wrap;padding-top:18px;font-size:15px}
+.top a{color:var(--mute);text-decoration:none}.top a:hover{color:var(--ink)}
+header.hero{padding:clamp(22px,4vw,44px) 0 10px}
+.kicker{font-family:Cinzel,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-size:14px;margin:0 0 8px}
+header.hero h1{font-size:clamp(32px,6vw,52px)}
+.sub{color:var(--mute);margin:10px 0 0;font-size:16px}
+.lead{font-family:Alegreya,Georgia,serif;font-size:clamp(18px,2.2vw,21px);line-height:1.6;max-width:62ch;margin:18px 0 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:22px}
+svg[hidden]{display:none}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;color:var(--mute)}
+.how b{color:var(--ink);display:block;margin-bottom:2px}
+
+/* cast */
+details.cast{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+details.cast>summary{cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:8px}
+details.cast>summary::after{content:"Show";color:var(--mute);font-weight:400}
+details.cast[open]>summary::after{content:"Hide"}
+details.cast>summary::-webkit-details-marker{display:none}
+.castgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2px 24px;padding:0 16px 14px}
+.castgrid div{padding:8px 0;border-top:1px solid var(--line);font-size:15px;color:var(--mute)}
+.castgrid b{color:var(--ink);font-size:16px}
+
+/* layout */
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:44px;margin-top:30px;align-items:start}
+aside.side{position:sticky;top:14px;max-height:calc(100vh - 140px);overflow:auto;padding-right:4px}
+details.tocwrap>summary{display:none}
+.toc{display:flex;flex-direction:column;gap:1px;font-size:15px}
+.toc a{display:flex;gap:8px;align-items:baseline;color:var(--ink);text-decoration:none;padding:6px 8px;border-radius:7px;line-height:1.3}
+.toc a:hover{background:var(--panel)}
+.toc a.active{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+.toc .n{color:var(--mute);font-variant-numeric:tabular-nums;width:1.2em;flex:none;text-align:right}
+.toc .ep{font-family:Cinzel,serif;font-weight:700;font-size:13px;letter-spacing:.04em;color:var(--mute);padding:14px 8px 4px;text-transform:uppercase}
+.toc a.gapl{color:var(--gap);font-style:italic}
+.toc .tick{margin-left:auto;color:var(--gap);flex:none;font-style:normal}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;gap:18px}
+  aside.side{position:static;max-height:none;overflow:visible}
+  details.tocwrap{background:var(--panel);border:1px solid var(--line);border-radius:12px}
+  details.tocwrap>summary{display:flex;cursor:pointer;padding:12px 16px;font-weight:700;list-style:none;justify-content:space-between}
+  details.tocwrap>summary::-webkit-details-marker{display:none}
+  details.tocwrap>summary::after{content:"Show";color:var(--mute);font-weight:400}
+  details.tocwrap[open]>summary::after{content:"Hide"}
+  details.tocwrap .toc{padding:0 8px 10px}
+}
+
+/* story */
+main#story{max-width:720px}
+section.episode{margin-bottom:28px}
+.ephead{padding:22px 0 6px;border-top:2px solid var(--accent);margin-top:18px;scroll-margin-top:16px}
+.eyebrow{font-family:Cinzel,serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.eyebrow .tick{font-family:"Alegreya Sans",sans-serif;letter-spacing:0;text-transform:none;color:var(--gap);font-size:14px}
+.ephead h2{font-size:clamp(26px,4vw,36px)}
+.ephead p.blurb{font-family:Alegreya,Georgia,serif;font-size:19px;color:var(--mute);margin:10px 0 0}
+article.unit{padding:26px 0 6px;scroll-margin-top:16px}
+article.unit+article.unit{border-top:1px solid var(--line)}
+.head{border-radius:6px}
+.unit h3{font-size:clamp(22px,3.2vw,28px)}
+.where{display:flex;gap:6px;align-items:flex-start;color:var(--mute);font-size:15px;margin:8px 0 0}
+.where svg{flex:none;margin-top:3px}
+.why{background:var(--whybg);border-left:4px solid var(--why);border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px}
+.why b{display:block;color:var(--why);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.why p{margin:0;font-size:17.5px;line-height:1.5}
+.text p{position:relative;font-family:Alegreya,Georgia,serif;font-size:19.5px;line-height:1.7;margin:16px 0}
+.chunk{border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .2s}
+.chunk.reading{background:var(--hl);color:var(--hlink);box-shadow:0 0 0 2px var(--hl)}
+.playing-mode .chunk{cursor:pointer}
+.from{position:absolute;left:-40px;top:6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--mute);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .15s}
+.text p:hover .from,.from:focus-visible{opacity:1}
+.from:hover{color:var(--accent);border-color:var(--accent)}
+@media (max-width:1000px){.from{display:none}}
+.ahead{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;margin:18px 0 4px;color:var(--mute);font-size:16px}
+.ahead b{color:var(--ink);font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:2px}
+.ahead p{margin:0}
+.noahead .ahead{display:none}
+.block.reading{outline:3px solid var(--hl);outline-offset:3px}
+.listen{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500;min-height:44px}
+.listen:hover{border-color:var(--accent);color:var(--accent)}
+article.gap{background:var(--gapbg);border:1px solid color-mix(in srgb,var(--gap) 35%,transparent);border-radius:14px;padding:20px clamp(14px,3vw,24px) 14px;margin:22px 0}
+article.gap+article.unit,section.episode+article.gap{border-top:0}
+article.gap .eyebrow{color:var(--gap)}
+article.gap .note{font-size:15px;color:var(--mute);margin:8px 0 0}
+article.gap .text p{font-size:18.5px}
+footer{color:var(--mute);font-size:14px;padding:30px 0 10px;max-width:720px}
+
+/* narrator bar */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+.prog{height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.pin{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:12px}
+.ctrls{display:flex;align-items:center;gap:4px;flex:none}
+.ib{width:42px;height:42px;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.ib:hover{background:var(--panel2)}
+.ib.big{width:52px;height:52px;background:var(--accent);color:#fff}
+.ib.big:hover{background:var(--accent);filter:brightness(1.08)}
+.now{flex:1;min-width:0}
+.now .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now .s{font-size:14px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opts{display:flex;align-items:center;gap:10px;flex:none}
+.opts select{font:inherit;font-size:14px;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-height:40px;max-width:230px}
+details.more{position:relative}
+details.more>summary{list-style:none;cursor:pointer}
+details.more>summary::-webkit-details-marker{display:none}
+.menu{position:absolute;right:0;bottom:52px;width:min(320px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:10px;font-size:15px}
+.menu label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.menu input{margin-top:4px;accent-color:var(--accent);width:18px;height:18px;flex:none}
+.menu .lbl{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.menu select{width:100%;max-width:none}
+.menu .m{display:none}
+.nosupport{padding:12px 0;color:var(--mute)}
+@media (max-width:760px){
+  .pin{flex-wrap:wrap;gap:6px 10px;padding-top:8px;padding-bottom:10px}
+  .now{order:-1;flex-basis:100%}
+  .ctrls{flex:1;justify-content:space-between}
+  .opts .d{display:none}
+  .menu .m{display:flex}
+  .ib{width:44px;height:44px}
+}
+</style>
+<script src="data/story/lw1.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html">GW2 Build Helper</a><a href="cheatsheet.html">Stats cheat sheet</a><a href="overviews.html">Spec overviews</a></div>
+  <header class="hero">
+    <p class="kicker">The story so far</p>
+    <h1 id="title">Living World Season 1</h1>
+    <p class="sub" id="sub"></p>
+    <p class="lead" id="blurb"></p>
+    <div class="how">
+      <div><b>Lost mid-mission?</b>Every chapter starts with a gold "Why you're here" box: the short answer to what you're doing and why.</div>
+      <div><b>Listen instead of read</b>Press play in the bar at the bottom. It keeps going chapter after chapter and remembers where you stopped.</div>
+      <div><b>Best voices</b>Open this page in Microsoft Edge and pick a voice with "Natural" in its name. They sound much more human.</div>
+      <div><b>"Meanwhile" cards</b>Teal cards cover parts of the 2013 story that the replayable version leaves out.</div>
+    </div>
+    <details class="cast" id="cast"><summary>Who's who</summary><div class="castgrid" id="castgrid"></div></details>
+  </header>
+  <div class="layout">
+    <aside class="side"><details class="tocwrap" id="tocwrap" open><summary>Chapters</summary><nav class="toc" id="toc" aria-label="Chapters"></nav></details></aside>
+    <div>
+      <main id="story"></main>
+      <footer>Retold in plain words from the Guild Wars 2 wiki's chapter pages and in-game dialogue, checked December 2026. Chapter names follow the 2022 re-release you can play from the Story Journal. Guild Wars 2 and its story belong to ArenaNet.</footer>
+    </div>
+  </div>
+</div>
+
+<div class="player" id="player" role="region" aria-label="Narrator">
+  <div class="prog"><i id="prog"></i></div>
+  <div class="wrap pin" id="pin">
+    <div class="ctrls">
+      <button class="ib" id="bPrevCh" aria-label="Previous chapter" title="Previous chapter"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button class="ib" id="bBack" aria-label="Back one sentence" title="Back a bit"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5v14L2 12zM22 5v14l-10-7z"/></svg></button>
+      <button class="ib big" id="bPlay" aria-label="Play"><svg id="icoPlay" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg id="icoPause" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+      <button class="ib" id="bFwd" aria-label="Forward one sentence" title="Forward a bit"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5v14l10-7zM2 5v14l10-7z"/></svg></button>
+      <button class="ib" id="bNextCh" aria-label="Next chapter" title="Next chapter"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    </div>
+    <div class="now" aria-live="polite"><div class="t" id="nowT">Press play to start</div><div class="s" id="nowS">Living World Season 1</div></div>
+    <div class="opts">
+      <select id="rate" class="d" aria-label="Reading speed" title="Reading speed"></select>
+      <select id="voice" class="d" aria-label="Voice" title="Voice"></select>
+      <details class="more" id="more">
+        <summary class="ib" aria-label="Narrator settings" title="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></summary>
+        <div class="menu">
+          <div class="m" style="flex-direction:column;gap:4px"><span class="lbl">Voice</span><select id="voiceM" aria-label="Voice"></select></div>
+          <div class="m" style="flex-direction:column;gap:4px"><span class="lbl">Speed</span><select id="rateM" aria-label="Reading speed"></select></div>
+          <label><input type="checkbox" id="optGo"> <span>Keep going into the next chapter</span></label>
+          <label><input type="checkbox" id="optFollow"> <span>Scroll along with the voice</span></label>
+          <label><input type="checkbox" id="optAhead"> <span>Show and read "Looking ahead" notes <small style="color:var(--mute)">(these mention later seasons up to Heart of Thorns, nothing from End of Dragons on)</small></span></label>
+          <span style="color:var(--mute);font-size:14px">Keys: Space plays or pauses, ← and → skip a sentence. On a phone, keep the screen on while listening.</span>
+        </div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const seasons = (window.GW2STORY && window.GW2STORY.seasons) || [];
+  const qs = new URLSearchParams(location.search);
+  const season = seasons.find(s => s.id === qs.get('season')) || seasons[0];
+  const $ = id => document.getElementById(id);
+  if (!season) { $('story').textContent = 'The story data did not load (data/story/lw1.js).'; return; }
+
+  /* ---------- saved settings (this browser only) ---------- */
+  const KEY = 'gw2story.' + season.id;
+  const prefs = { rate: 1, voice: '', keepGoing: true, follow: true, ahead: true, pos: null, done: {} };
+  try { Object.assign(prefs, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  let saveT = 0;
+  function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch (e) {} }, 300); }
+
+  /* ---------- small helpers ---------- */
+  function h(tag, attrs, ...kids) {
+    const e = document.createElement(tag);
+    for (const k in (attrs || {})) {
+      const v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+    }
+    for (const kid of kids.flat()) if (kid != null) e.append(kid.nodeType ? kid : document.createTextNode(kid));
+    return e;
+  }
+  const paras = t => String(t || '').trim().split(/\n\s*\n/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  // Split a paragraph into short pieces (one to a few sentences) so the voice never runs too long and we can highlight.
+  function pieces(p) {
+    const sents = p.match(/[^.!?]+(?:[.!?]+["'”’)]*)?\s*/g) || [p];
+    const out = []; let cur = '';
+    for (const s of sents) {
+      if (cur && (cur + s).length > 200) { out.push(cur); cur = s; } else cur += s;
+    }
+    if (cur.trim()) out.push(cur);
+    return out;
+  }
+  // A few names that text-to-speech voices tend to mangle.
+  const SAY = [[/\bEirsson\b/g, 'Airsson'], [/\bEir\b/g, 'Air'], [/\bCaithe\b/g, 'Kayth'], [/\bTaimi\b/g, 'Tie-mee'], [/\bKuh-bam\b/g, 'Kuh-BAM'], [/\bAE\b/g, 'A.E.']];
+  const say = t => SAY.reduce((s, [re, r]) => s.replace(re, r), t);
+  const PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+  const PLAY = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
+  const icon = html => { const s = document.createElement('span'); s.innerHTML = html; return s.firstChild; };
+
+  /* ---------- build the page and the reading list ---------- */
+  document.title = 'GW2 Story So Far';
+  $('title').textContent = season.title;
+  let chapterCount = 0, words = 0;
+  season.parts.forEach(p => { if (p.kind === 'episode') chapterCount += p.chapters.length; });
+  $('blurb').textContent = season.blurb;
+  $('castgrid').append(...season.cast.map(c => h('div', null, h('b', { text: c.name }), ' ', c.who)));
+
+  const units = [];        // flat reading list: primer, chapters, meanwhile cards
+  const story = $('story'), toc = $('toc');
+
+  function addUnit(part, opts) {
+    const u = { id: part.id, kind: opts.kind, title: part.title, label: opts.label, segs: [], el: null, toc: null };
+    const art = h('article', { class: 'unit' + (opts.kind === 'gap' ? ' gap' : ''), id: part.id });
+    u.el = art;
+    // Episode intro is spoken at the start of the episode's first chapter.
+    if (opts.epIntro) u.segs.push({ kind: 'block', el: opts.epIntro.el, text: opts.epIntro.text });
+
+    const tick = h('span', { class: 'tick', hidden: !prefs.done[part.id] }, '✓ listened');
+    const head = h('div', { class: 'head block' },
+      h('p', { class: 'eyebrow' }, opts.label, tick),
+      h('h3', { text: part.title }),
+      part.where ? h('p', { class: 'where' }, icon(PIN), h('span', { text: part.where })) : null,
+      part.note ? h('p', { class: 'note', text: part.note }) : null);
+    art.append(head);
+    u.tick = tick;
+    let headSay = opts.speakLabel + part.title + '.';
+    if (part.where) headSay += ' ' + part.where + '.';
+    if (opts.kind === 'gap') headSay += ' This part is not in the replayable story.';
+    u.segs.push({ kind: 'block', el: head, text: headSay });
+
+    if (part.why) {
+      const why = h('div', { class: 'why block' }, h('b', { text: "Why you're here" }), h('p', { text: part.why }));
+      art.append(why);
+      u.segs.push({ kind: 'block', el: why, text: "Why you're here. " + part.why });
+    }
+    const text = h('div', { class: 'text' });
+    for (const p of paras(part.story)) {
+      const para = h('p');
+      const first = u.segs.length;
+      for (const piece of pieces(p)) {
+        const span = h('span', { class: 'chunk', text: piece });
+        span.dataset.u = units.length; span.dataset.s = u.segs.length;
+        para.append(span);
+        u.segs.push({ kind: 'chunk', el: span, text: piece.trim() });
+        words += piece.split(/\s+/).length;
+      }
+      const from = h('button', { class: 'from', 'aria-label': 'Read aloud from here', title: 'Read aloud from here' }, icon(PLAY));
+      from.dataset.u = units.length; from.dataset.s = first;
+      para.prepend(from);
+      text.append(para);
+    }
+    art.append(text);
+    if (part.ahead) {
+      const ah = h('aside', { class: 'ahead block' }, h('b', { text: 'Looking ahead' }), h('p', { text: part.ahead }));
+      art.append(ah);
+      u.segs.push({ kind: 'ahead', el: ah, text: 'Looking ahead. ' + part.ahead });
+    }
+    const btn = h('button', { class: 'listen' }, icon(PLAY), opts.kind === 'chapter' ? 'Listen to this chapter' : 'Listen to this part');
+    btn.dataset.u = units.length; btn.dataset.s = 0;
+    art.append(btn);
+
+    const link = h('a', { href: '#' + part.id, class: opts.kind === 'gap' ? 'gapl' : null },
+      opts.num ? h('span', { class: 'n', text: opts.num }) : null, h('span', { text: opts.tocTitle || part.title }),
+      h('span', { class: 'tick', hidden: !prefs.done[part.id], 'aria-label': 'listened' }, '✓'));
+    u.toc = link; u.tocTick = link.lastChild;
+    units.push(u);
+    return { art, link };
+  }
+
+  for (const part of season.parts) {
+    if (part.kind === 'primer') {
+      const r = addUnit(part, { kind: 'primer', label: 'Before you start', speakLabel: '' });
+      story.append(r.art); toc.append(r.link);
+    } else if (part.kind === 'gap') {
+      const r = addUnit(part, { kind: 'gap', label: 'Not in the replayable story', speakLabel: '' });
+      story.append(r.art); toc.append(r.link);
+    } else if (part.kind === 'episode') {
+      const sec = h('section', { class: 'episode', id: part.id });
+      const eh = h('header', { class: 'ephead block' }, h('p', { class: 'eyebrow', text: 'Episode ' + part.n }), h('h2', { text: part.title }), h('p', { class: 'blurb', text: part.blurb }));
+      sec.append(eh);
+      toc.append(h('div', { class: 'ep', text: part.n + '. ' + part.title }));
+      part.chapters.forEach((c, i) => {
+        const r = addUnit(c, {
+          kind: 'chapter', label: 'Episode ' + part.n + ' · Chapter ' + (i + 1), num: String(i + 1),
+          speakLabel: 'Chapter ' + (i + 1) + '. ',
+          epIntro: i === 0 ? { el: eh, text: 'Episode ' + part.n + '. ' + part.title + '. ' + part.blurb } : null,
+        });
+        sec.append(r.art); toc.append(r.link);
+      });
+      story.append(sec);
+    }
+  }
+  toc.append(h('a', { href: '#cast', onclick: () => { $('cast').open = true; } }, h('span', { text: "Who's who" })));
+  $('sub').textContent = season.subtitle + ' · ' + season.years + ' · ' + season.parts.filter(p => p.kind === 'episode').length + ' episodes, ' + chapterCount + ' chapters · about ' + Math.round(words / 160) + ' minutes to listen';
+
+  // Chapter list folds away on narrow screens.
+  const narrow = matchMedia('(max-width:900px)');
+  const syncToc = () => { $('tocwrap').open = !narrow.matches; };
+  syncToc(); narrow.addEventListener ? narrow.addEventListener('change', syncToc) : narrow.addListener(syncToc);
+
+  /* ---------- settings controls ---------- */
+  const RATES = [0.8, 0.9, 1, 1.1, 1.2, 1.35, 1.5, 1.75];
+  for (const sel of [$('rate'), $('rateM')]) {
+    for (const r of RATES) sel.append(h('option', { value: r, text: r === 1 ? 'Speed 1×' : r + '×' }));
+    sel.value = String(RATES.includes(+prefs.rate) ? +prefs.rate : 1);
+    sel.addEventListener('change', () => { prefs.rate = +sel.value; $('rate').value = $('rateM').value = sel.value; save(); restartIfPlaying(); });
+  }
+  $('optGo').checked = prefs.keepGoing; $('optFollow').checked = prefs.follow; $('optAhead').checked = prefs.ahead;
+  $('optGo').addEventListener('change', e => { prefs.keepGoing = e.target.checked; save(); });
+  $('optFollow').addEventListener('change', e => { prefs.follow = e.target.checked; save(); });
+  $('optAhead').addEventListener('change', e => { prefs.ahead = e.target.checked; document.body.classList.toggle('noahead', !prefs.ahead); save(); });
+  document.body.classList.toggle('noahead', !prefs.ahead);
+  document.addEventListener('click', e => { const m = $('more'); if (m.open && !m.contains(e.target)) m.open = false; });
+
+  /* ---------- the narrator ---------- */
+  const synth = window.speechSynthesis;
+  if (!synth || !window.SpeechSynthesisUtterance) {
+    $('pin').replaceChildren(h('div', { class: 'nosupport', text: 'This browser cannot read aloud. Microsoft Edge or Google Chrome on a computer or phone can.' }));
+    return;
+  }
+  let voices = [];
+  const score = v => (/natural|neural/i.test(v.name) ? 8 : 0) + (/google/i.test(v.name) ? 3 : 0) + (/online/i.test(v.name) ? 1 : 0) + (/^en-GB/i.test(v.lang) ? 0.5 : 0) + (v.localService ? 0 : 0.2);
+  function loadVoices() {
+    const all = synth.getVoices();
+    if (!all.length) return;
+    voices = all.filter(v => /^en([-_]|$)/i.test(v.lang));
+    if (!voices.length) voices = all.slice();
+    voices.sort((a, b) => score(b) - score(a) || a.name.localeCompare(b.name));
+    for (const sel of [$('voice'), $('voiceM')]) {
+      sel.replaceChildren(...voices.map(v => h('option', { value: v.voiceURI, text: v.name.replace(/^Microsoft\s+/, '').replace(/\s*-\s*English\s*/, ' - ') })));
+      sel.value = (voices.find(v => v.voiceURI === prefs.voice) || voices[0]).voiceURI;
+    }
+  }
+  loadVoices();
+  if ('onvoiceschanged' in synth) synth.addEventListener('voiceschanged', loadVoices);
+  setTimeout(loadVoices, 400); setTimeout(loadVoices, 1500);
+  for (const sel of [$('voice'), $('voiceM')]) sel.addEventListener('change', () => { prefs.voice = sel.value; $('voice').value = $('voiceM').value = sel.value; save(); restartIfPlaying(); });
+  const pickVoice = () => voices.find(v => v.voiceURI === prefs.voice) || voices[0] || null;
+
+  let cur = { u: 0, s: 0 }, playing = false, token = 0, utter = null, lastEl = null, lastUnit = null, manualScroll = 0;
+  const isSkipped = seg => seg.kind === 'ahead' && !prefs.ahead;
+
+  function setPlayingUI() {
+    $('icoPlay').toggleAttribute('hidden', playing); $('icoPause').toggleAttribute('hidden', !playing);
+    $('bPlay').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+    document.body.classList.toggle('playing-mode', playing);
+  }
+  function showNow() {
+    const u = units[cur.u];
+    $('nowT').textContent = (playing ? '' : (cur.s > 0 ? 'Paused: ' : '')) + u.title;
+    $('nowS').textContent = u.label;
+    $('prog').style.width = Math.round(100 * Math.min(cur.s, u.segs.length) / u.segs.length) + '%';
+  }
+  function highlight(scroll) {
+    const u = units[cur.u], seg = u.segs[cur.s];
+    if (lastEl) lastEl.classList.remove('reading');
+    if (lastUnit !== u) {
+      if (lastUnit && lastUnit.toc) lastUnit.toc.classList.remove('active');
+      if (u.toc) { u.toc.classList.add('active'); u.toc.scrollIntoView({ block: 'nearest' }); }
+      lastUnit = u;
+    }
+    if (!seg) return;
+    seg.el.classList.add('reading'); lastEl = seg.el;
+    if (scroll && prefs.follow && Date.now() - manualScroll > 6000) {
+      const r = seg.el.getBoundingClientRect(), vh = innerHeight;
+      if (r.top < vh * 0.15 || r.bottom > vh * 0.7) seg.el.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  }
+  function markDone(u) {
+    if (prefs.done[u.id]) return;
+    prefs.done[u.id] = 1; u.tick.hidden = false; u.tocTick.hidden = false; save();
+  }
+  function speak() {
+    let u = units[cur.u];
+    while (cur.s < u.segs.length && isSkipped(u.segs[cur.s])) cur.s++;
+    if (cur.s >= u.segs.length) return endOfUnit();
+    const seg = u.segs[cur.s];
+    const my = ++token;
+    prefs.pos = { id: u.id, s: cur.s }; save();
+    highlight(true); showNow();
+    const go = () => {
+      if (my !== token) return;
+      const ut = new SpeechSynthesisUtterance(say(seg.text));
+      const v = pickVoice(); if (v) { ut.voice = v; ut.lang = v.lang; }
+      ut.rate = +prefs.rate || 1;
+      ut.onend = () => { if (my !== token || !playing) return; cur.s++; speak(); };
+      ut.onerror = e => { if (my !== token || !playing) return; if (e.error === 'interrupted' || e.error === 'canceled') return; cur.s++; speak(); };
+      utter = ut; // keep a reference, or some browsers drop the utterance and never fire onend
+      if (synth.paused) synth.resume();
+      synth.speak(ut);
+    };
+    if (synth.speaking || synth.pending) { synth.cancel(); setTimeout(go, 80); } else go();
+  }
+  function endOfUnit() {
+    const u = units[cur.u];
+    markDone(u);
+    if (prefs.keepGoing && cur.u + 1 < units.length) { cur = { u: cur.u + 1, s: 0 }; speak(); }
+    else { cur.s = 0; stop(); $('nowT').textContent = 'Finished: ' + u.title; }
+  }
+  function play() { playing = true; setPlayingUI(); speak(); }
+  function stop() { playing = false; token++; synth.cancel(); setPlayingUI(); showNow(); }
+  function toggle() { playing ? stop() : play(); }
+  function restartIfPlaying() { if (playing) speak(); }
+  function jump(u, s) { cur = { u, s }; if (playing) speak(); else { highlight(true); showNow(); prefs.pos = { id: units[u].id, s }; save(); } }
+  function step(d) {
+    let { u, s } = cur;
+    s += d;
+    while (true) {
+      if (s < 0) { if (u === 0) { s = 0; break; } u--; s = units[u].segs.length - 1; }
+      else if (s >= units[u].segs.length) { if (u + 1 >= units.length) { s = units[u].segs.length - 1; break; } u++; s = 0; }
+      if (isSkipped(units[u].segs[s])) { s += d < 0 ? -1 : 1; continue; }
+      break;
+    }
+    jump(u, s);
+  }
+  function chapter(d) {
+    if (d < 0 && cur.s > 2) return jump(cur.u, 0);
+    const u = Math.max(0, Math.min(units.length - 1, cur.u + d));
+    jump(u, 0);
+  }
+
+  $('bPlay').addEventListener('click', toggle);
+  $('bBack').addEventListener('click', () => step(-1));
+  $('bFwd').addEventListener('click', () => step(1));
+  $('bPrevCh').addEventListener('click', () => chapter(-1));
+  $('bNextCh').addEventListener('click', () => chapter(1));
+  story.addEventListener('click', e => {
+    const b = e.target.closest('.listen, .from');
+    if (b) { cur = { u: +b.dataset.u, s: +b.dataset.s }; manualScroll = 0; play(); return; }
+    const c = e.target.closest('.chunk');
+    if (c && playing && !String(getSelection())) { cur = { u: +c.dataset.u, s: +c.dataset.s }; speak(); }
+  });
+  addEventListener('wheel', () => { manualScroll = Date.now(); }, { passive: true });
+  addEventListener('touchmove', () => { manualScroll = Date.now(); }, { passive: true });
+  addEventListener('keydown', e => {
+    if (e.target.closest('input,select,textarea,summary,[contenteditable]') || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === ' ' && !e.target.closest('button,a')) { e.preventDefault(); toggle(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+  });
+  addEventListener('pagehide', () => synth.cancel());
+
+  // Pick up where you left off.
+  if (prefs.pos) {
+    const i = units.findIndex(u => u.id === prefs.pos.id);
+    if (i >= 0) cur = { u: i, s: Math.min(prefs.pos.s || 0, units[i].segs.length - 1) };
+  }
+  setPlayingUI(); showNow();
+  if (prefs.pos) { highlight(false); $('nowT').textContent = (cur.s > 0 ? 'Resume: ' : '') + units[cur.u].title; }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+{
+  "checked": "2026-12-18, against the GW2 wiki: Pet page (taxonomy table: family, environment, expansion), Soulbeast page (archetype table), and the River Otter / Ley Vampire Bat / Siege Turtle pages. The GW2 API has no family or archetype field.",
+  "legend": {
+    "family": "What ranger traits mean by 'canine', 'feline', 'avian' etc. Pets in a family share stats and skills (Beast skill F2 differs per pet). Expansion pets are mostly a family of one, so family traits never affect them.",
+    "archetype": "Only matters for Soulbeast: sets the stat bonus while merged and the F3 skill. Stout +200 Toughness +100 Vitality · Deadly +150 Condition Damage +100 Precision · Versatile +200 Vitality +225 Concentration · Ferocious +150 Power +100 Ferocity · Supportive +100 Vitality +25% outgoing healing.",
+    "where": "terrestrial = land only · aquatic = underwater only · amphibious = both"
+  },
+  "family_traits": {
+    "1001": {
+      "name": "Wolfsong",
+      "families": [
+        "Canine"
+      ]
+    },
+    "1016": {
+      "name": "Fang and Claw",
+      "families": [
+        "Feline",
+        "Avian",
+        "Drake"
+      ]
+    },
+    "1060": {
+      "name": "Allies' Aid",
+      "families": [
+        "Moa"
+      ]
+    },
+    "1099": {
+      "name": "Arachnophobia",
+      "families": [
+        "Spider",
+        "Devourer"
+      ]
+    },
+    "1945": {
+      "name": "Beastly Warden",
+      "families": [
+        "Ursine",
+        "Porcine"
+      ]
+    }
+  },
+  "pets": [
+    {"id": 1, "name": "Jungle Stalker", "family": "Feline", "archetype": "Supportive", "where": "amphibious", "expansion": "core"},
+    {"id": 2, "name": "Boar", "family": "Porcine", "archetype": "Versatile", "where": "terrestrial", "expansion": "core"},
+    {"id": 3, "name": "Lynx", "family": "Feline", "archetype": "Deadly", "where": "terrestrial", "expansion": "core"},
+    {"id": 4, "name": "Krytan Drakehound", "family": "Canine", "archetype": "Versatile", "where": "terrestrial", "expansion": "core"},
+    {"id": 5, "name": "Brown Bear", "family": "Ursine", "archetype": "Supportive", "where": "amphibious", "expansion": "core"},
+    {"id": 6, "name": "Carrion Devourer", "family": "Devourer", "archetype": "Deadly", "where": "amphibious", "expansion": "core"},
+    {"id": 7, "name": "Salamander Drake", "family": "Drake", "archetype": "Deadly", "where": "amphibious", "expansion": "core"},
+    {"id": 8, "name": "Alpine Wolf", "family": "Canine", "archetype": "Stout", "where": "terrestrial", "expansion": "core"},
+    {"id": 9, "name": "Snow Leopard", "family": "Feline", "archetype": "Stout", "where": "amphibious", "expansion": "core"},
+    {"id": 10, "name": "Raven", "family": "Avian", "archetype": "Versatile", "where": "terrestrial", "expansion": "core"},
+    {"id": 11, "name": "Jaguar", "family": "Feline", "archetype": "Versatile", "where": "amphibious", "expansion": "core"},
+    {"id": 12, "name": "Marsh Drake", "family": "Drake", "archetype": "Supportive", "where": "amphibious", "expansion": "core"},
+    {"id": 13, "name": "Blue Moa", "family": "Moa", "archetype": "Stout", "where": "terrestrial", "expansion": "core"},
+    {"id": 14, "name": "White Moa", "family": "Moa", "archetype": "Supportive", "where": "terrestrial", "expansion": "core"},
+    {"id": 15, "name": "Pink Moa", "family": "Moa", "archetype": "Versatile", "where": "terrestrial", "expansion": "core"},
+    {"id": 16, "name": "Black Moa", "family": "Moa", "archetype": "Versatile", "where": "terrestrial", "expansion": "core"},
+    {"id": 17, "name": "Red Moa", "family": "Moa", "archetype": "Ferocious", "where": "terrestrial", "expansion": "core"},
+    {"id": 18, "name": "Ice Drake", "family": "Drake", "archetype": "Stout", "where": "amphibious", "expansion": "core"},
+    {"id": 19, "name": "River Drake", "family": "Drake", "archetype": "Ferocious", "where": "amphibious", "expansion": "core"},
+    {"id": 20, "name": "Murellow", "family": "Ursine", "archetype": "Deadly", "where": "amphibious", "expansion": "core"},
+    {"id": 21, "name": "Shark", "family": "Shark", "archetype": "Deadly", "where": "aquatic", "expansion": "core"},
+    {"id": 22, "name": "Fern Hound", "family": "Canine", "archetype": "Supportive", "where": "terrestrial", "expansion": "core"},
+    {"id": 23, "name": "Black Bear", "family": "Ursine", "archetype": "Stout", "where": "amphibious", "expansion": "core"},
+    {"id": 24, "name": "Polar Bear", "family": "Ursine", "archetype": "Versatile", "where": "amphibious", "expansion": "core"},
+    {"id": 25, "name": "Arctodus", "family": "Ursine", "archetype": "Ferocious", "where": "amphibious", "expansion": "core"},
+    {"id": 26, "name": "Whiptail Devourer", "family": "Devourer", "archetype": "Versatile", "where": "amphibious", "expansion": "core"},
+    {"id": 27, "name": "Lashtail Devourer", "family": "Devourer", "archetype": "Ferocious", "where": "amphibious", "expansion": "core"},
+    {"id": 28, "name": "Hyena", "family": "Canine", "archetype": "Ferocious", "where": "terrestrial", "expansion": "core"},
+    {"id": 29, "name": "Wolf", "family": "Canine", "archetype": "Deadly", "where": "terrestrial", "expansion": "core"},
+    {"id": 30, "name": "Owl", "family": "Avian", "archetype": "Supportive", "where": "terrestrial", "expansion": "core"},
+    {"id": 31, "name": "Eagle", "family": "Avian", "archetype": "Ferocious", "where": "terrestrial", "expansion": "core"},
+    {"id": 32, "name": "White Raven", "family": "Avian", "archetype": "Versatile", "where": "terrestrial", "expansion": "core"},
+    {"id": 33, "name": "Forest Spider", "family": "Spider", "archetype": "Deadly", "where": "terrestrial", "expansion": "core"},
+    {"id": 34, "name": "Jungle Spider", "family": "Spider", "archetype": "Versatile", "where": "terrestrial", "expansion": "core"},
+    {"id": 35, "name": "Cave Spider", "family": "Spider", "archetype": "Ferocious", "where": "terrestrial", "expansion": "core"},
+    {"id": 36, "name": "Black Widow Spider", "family": "Spider", "archetype": "Versatile", "where": "terrestrial", "expansion": "core"},
+    {"id": 37, "name": "Warthog", "family": "Porcine", "archetype": "Deadly", "where": "terrestrial", "expansion": "core"},
+    {"id": 38, "name": "Siamoth", "family": "Porcine", "archetype": "Stout", "where": "terrestrial", "expansion": "core"},
+    {"id": 39, "name": "Pig", "family": "Porcine", "archetype": "Ferocious", "where": "terrestrial", "expansion": "core"},
+    {"id": 40, "name": "Armor Fish", "family": "Armored Fish", "archetype": "Stout", "where": "aquatic", "expansion": "core"},
+    {"id": 41, "name": "Blue Jellyfish", "family": "Jellyfish", "archetype": "Deadly", "where": "aquatic", "expansion": "core"},
+    {"id": 42, "name": "Red Jellyfish", "family": "Jellyfish", "archetype": "Versatile", "where": "aquatic", "expansion": "core"},
+    {"id": 43, "name": "Rainbow Jellyfish", "family": "Jellyfish", "archetype": "Deadly", "where": "aquatic", "expansion": "core"},
+    {"id": 44, "name": "Hawk", "family": "Avian", "archetype": "Deadly", "where": "terrestrial", "expansion": "core"},
+    {"id": 45, "name": "Reef Drake", "family": "Drake", "archetype": "Versatile", "where": "amphibious", "expansion": "core"},
+    {"id": 46, "name": "Smokescale", "family": "Saurian", "archetype": "Ferocious", "where": "terrestrial", "expansion": "Heart of Thorns"},
+    {"id": 47, "name": "Tiger", "family": "Feline", "archetype": "Ferocious", "where": "amphibious", "expansion": "Heart of Thorns"},
+    {"id": 48, "name": "Electric Wyvern", "family": "Wyvern", "archetype": "Versatile", "where": "terrestrial", "expansion": "Heart of Thorns"},
+    {"id": 51, "name": "Fire Wyvern", "family": "Wyvern", "archetype": "Deadly", "where": "terrestrial", "expansion": "Heart of Thorns"},
+    {"id": 52, "name": "Bristleback", "family": "Bristleback", "archetype": "Deadly", "where": "terrestrial", "expansion": "Heart of Thorns"},
+    {"id": 54, "name": "Cheetah", "family": "Feline", "archetype": "Versatile", "where": "terrestrial", "expansion": "Path of Fire"},
+    {"id": 55, "name": "Sand Lion", "family": "Feline", "archetype": "Ferocious", "where": "terrestrial", "expansion": "Path of Fire"},
+    {"id": 57, "name": "Jacaranda", "family": "Jacaranda", "archetype": "Supportive", "where": "terrestrial", "expansion": "Path of Fire"},
+    {"id": 59, "name": "Rock Gazelle", "family": "Rock Gazelle", "archetype": "Ferocious", "where": "terrestrial", "expansion": "Path of Fire"},
+    {"id": 61, "name": "Fanged Iboga", "family": "Iboga", "archetype": "Deadly", "where": "terrestrial", "expansion": "Path of Fire"},
+    {"id": 63, "name": "White Tiger", "family": "Feline", "archetype": "Stout", "where": "amphibious", "expansion": "End of Dragons"},
+    {"id": 64, "name": "Wallow", "family": "Porcine", "archetype": "Supportive", "where": "terrestrial", "expansion": "End of Dragons"},
+    {"id": 65, "name": "Phoenix", "family": "Avian", "archetype": "Ferocious", "where": "terrestrial", "expansion": "End of Dragons"},
+    {"id": 66, "name": "Siege Turtle", "family": "Turtle", "archetype": "Supportive", "where": "terrestrial", "expansion": "End of Dragons"},
+    {"id": 67, "name": "Aether Hunter", "family": "Aether Hunter", "archetype": "Versatile", "where": "terrestrial", "expansion": "Secrets of the Obscure"},
+    {"id": 68, "name": "Sky-Chak Striker", "family": "Chak", "archetype": "Ferocious", "where": "terrestrial", "expansion": "Secrets of the Obscure"},
+    {"id": 69, "name": "Spinegazer", "family": "Demon", "archetype": "Deadly", "where": "terrestrial", "expansion": "Secrets of the Obscure"},
+    {"id": 70, "name": "Warclaw", "family": "Feline", "archetype": "Ferocious", "where": "terrestrial", "expansion": "Janthir Wilds"},
+    {"id": 71, "name": "Janthiri Bee", "family": "Insect", "archetype": "Deadly", "where": "terrestrial", "expansion": "Janthir Wilds"},
+    {"id": 72, "name": "Raptor Swiftwing", "family": "Avian", "archetype": "Versatile", "where": "terrestrial", "expansion": "Visions of Eternity"},
+    {"id": 73, "name": "River Otter", "family": "River Otter", "archetype": "Supportive", "where": "amphibious", "expansion": "Visions of Eternity"},
+    {"id": 74, "name": "Ley Vampire Bat", "family": "Bat", "archetype": "Versatile", "where": "terrestrial", "expansion": "Visions of Eternity"}
+  ]
+}

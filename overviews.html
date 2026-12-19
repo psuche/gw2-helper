@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GW2 Spec Overviews</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+/* Same look as the Build Helper (index.html): dark panels, gold accent, Segoe UI. One matchup per view,
+   picked from the list on the left; the address bar keeps the pick (#bunker-dragonhunter) so it can be bookmarked. */
+:root{
+  --bg:#14161b; --panel:#1d2027; --panel2:#252932; --line:#333845; --text:#e6e8ee; --muted:#9aa1b1;
+  --accent:#e0b24f; --good:#5cc98a; --bad:#ef6b6b; --power:#ef8a5a; --condi:#b58cf0;
+}
+@media (prefers-color-scheme: light){
+  :root{ --bg:#f3f4f7; --panel:#ffffff; --panel2:#f0f2f6; --line:#d9dce4; --text:#1b1e25; --muted:#5d6475; --accent:#a8740a; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+header h1 a{color:var(--accent);text-decoration:none}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--muted);padding:6px 12px;border-radius:6px;text-decoration:none;border:1px solid transparent}
+nav a:hover{color:var(--text)}
+nav a.on{color:var(--text);border-color:var(--line);background:var(--panel2)}
+main{padding:16px 20px;max-width:1300px;margin:0 auto}
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.list{display:flex;flex-direction:column;gap:4px;position:sticky;top:70px}
+.list .lbl{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin:10px 2px 2px}
+.list a{display:block;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 10px;border-radius:8px;text-decoration:none}
+.list a.on{border-color:var(--accent)}
+.list small{display:block;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.panel h3{font-size:15px;margin:0 0 10px}
+h2.title{font-size:24px;margin:2px 0 2px}
+.meta{color:var(--muted);margin-bottom:12px}
+.short{border-left:4px solid var(--accent);background:var(--panel2);border-radius:0 10px 10px 0;padding:12px 16px;font-size:15.5px}
+.short .k{display:block;color:var(--accent);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+b{color:var(--text)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-top:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:12.5px;border-top:0}
+td:first-child{font-weight:600;width:18%}
+td:nth-child(2){width:38%}
+table.steps td:first-child{width:2.5em;color:var(--accent);font-weight:700}
+table.steps td:nth-child(2){width:52%}
+table.st td:nth-child(2),table.st td:nth-child(3){width:16%;font-weight:400}
+table.st td:nth-child(2){width:18%}
+.panel h3.gap{margin-top:14px}
+.note{margin:0 0 8px;color:var(--text)}
+.note.small{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+@media (max-width:700px){
+  table,tbody,tr,td{display:block;width:auto!important}
+  thead{display:none}
+  tr{border-top:1px solid var(--line);padding:6px 0}
+  td{border:0;padding:3px 0}
+}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;border-top:3px solid var(--c,var(--line))}
+.card h4{margin:0 0 6px;font-size:15px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.tag{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.Power{color:var(--power);border-color:color-mix(in srgb,var(--power) 45%,transparent)}
+.tag.Condition{color:var(--condi);border-color:color-mix(in srgb,var(--condi) 45%,transparent)}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 6px}
+.card ul{padding-left:18px}
+a{color:var(--accent)}
+.foot{color:var(--muted);font-size:13px;margin:6px 2px 20px}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="index.html">GW2 Build Helper</a></h1>
+  <nav>
+    <a href="index.html">My Builds</a>
+    <a href="index.html#cheat">Cheat Sheet</a>
+    <a href="story.html">Story</a>
+    <a href="overviews.html" class="on">Spec overviews</a>
+  </nav>
+</header>
+<main class="layout">
+  <aside class="list" id="list"></aside>
+  <section id="view"></section>
+</main>
+<script src="data/overviews.js"></script>
+<script>
+const D = window.GW2OVERVIEWS;
+const PROF_COLOR = { Guardian:'#72C1D9', Revenant:'#D16E5A', Warrior:'#FFD166', Engineer:'#D09C59', Ranger:'#8CDC82', Thief:'#C08F95', Elementalist:'#F68A87', Mesmer:'#B679D5', Necromancer:'#52A76F' };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+const dot = p => `<span class="dot" style="background:${PROF_COLOR[p] || 'var(--muted)'}"></span>`;
+const ul = items => `<ul>${items.map(x => `<li>${fmt(x)}</li>`).join('')}</ul>`;
+const $ = s => document.querySelector(s);
+
+function renderList(cur) {
+  $('#list').innerHTML = `<a href="#builds" class="${cur === 'builds' ? 'on' : ''}">Your builds<small>The ${D.builds.length} builds every matchup covers</small></a>
+    <div class="lbl">Dealing with…</div>` +
+    D.specs.map(s => `<a href="#${s.id}" class="${cur === s.id ? 'on' : ''}">${dot(s.profession)}${esc(s.name)}<small>${esc(s.profession)} · ${esc(s.role)}</small></a>`).join('');
+}
+
+function buildCard(b, body) {
+  return `<div class="card" style="--c:${PROF_COLOR[b.profession]}">
+    <h4>${esc(b.name)} <span class="tag ${b.type}">${esc(b.type)}</span></h4>${body}</div>`;
+}
+
+function renderBuilds() {
+  return `<h2 class="title">Your builds</h2>
+    <div class="meta">Every matchup has a section for each of these.</div>
+    <div class="cards">${D.builds.map(b => buildCard(b, `
+      <p class="sub">${esc(b.profession)} · ${b.url ? `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.source)}</a>` : esc(b.source)}</p>
+      <p class="sub"><b>Weapons</b> ${esc(b.weapons)}${b.gear ? ` · ${esc(b.gear)}` : ''}</p>
+      <p class="sub">${b.traits.map(esc).join('<br>')}</p>
+      <p class="sub">${esc(b.skills)}</p>
+      ${ul(b.kit)}`)).join('')}</div>`;
+}
+
+function renderSpec(s) {
+  const builds = D.builds.filter(b => s.vs[b.id]);
+  return `<h2 class="title">${dot(s.profession)}Dealing with ${esc(s.name)}</h2>
+    <div class="meta">${esc(s.profession)} · ${esc(s.role)}</div>
+    <div class="panel short"><span class="k">Short version</span>${fmt(s.short)}</div>
+    ${s.how ? `<div class="panel"><h3>How this class works</h3>${ul(s.how)}</div>` : ''}
+    ${s.burst ? `<div class="panel"><h3>The burst combo, and how to spot it</h3>
+      <table class="steps"><thead><tr><th>#</th><th>What he does</th><th>What you see</th></tr></thead>
+      <tbody>${s.burst.steps.map((t, i) => `<tr><td>${i + 1}</td><td>${fmt(t[0])}</td><td>${fmt(t[1])}</td></tr>`).join('')}</tbody></table>
+      <h3 class="gap">How to survive it</h3>${ul(s.burst.answer)}</div>` : ''}
+    ${s.stealth ? `<div class="panel"><h3>His stealth</h3><p class="note">${fmt(s.stealth.note)}</p>
+      <table class="st"><thead><tr><th>Source</th><th>How long</th><th>Cooldown</th><th>Notes</th></tr></thead>
+      <tbody>${s.stealth.rows.map(t => `<tr>${t.map(c => `<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+      <p class="note small">Durations and cooldowns are from the game data, which gives PvE values. PvP can differ a little.</p></div>` : ''}
+    <div class="panel"><h3>What he does and how to answer</h3>
+      <table><thead><tr><th>What he does</th><th>How</th><th>What to do</th></tr></thead>
+      <tbody>${s.threats.map(t => `<tr>${t.map(c => `<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="panel"><h3>His weak points</h3>${ul(s.weak)}</div>
+    <div class="panel"><h3>By your builds</h3><div class="cards">${builds.map(b => buildCard(b, ul(s.vs[b.id]))).join('')}</div></div>
+    <div class="panel"><h3>On the map</h3>${ul(s.map)}</div>
+    <p class="foot">${s.source ? `Build: <a href="${esc(s.source.url)}" target="_blank" rel="noopener">${esc(s.source.name)}</a>. ` : ''}From game knowledge and the skill text in the game data, not from patch notes. Last checked ${esc(s.checked)}. Balance patches can change timings and cooldowns.</p>`;
+}
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1)) || D.specs[0]?.id || 'builds';
+  const spec = D.specs.find(s => s.id === id);
+  const cur = spec ? id : 'builds';
+  renderList(cur);
+  $('#view').innerHTML = spec ? renderSpec(spec) : renderBuilds();
+  document.title = spec ? `${spec.name} · GW2 Spec Overviews` : 'Your builds · GW2 Spec Overviews';
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
