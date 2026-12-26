@@ -1,0 +1,26 @@
+{
+"ids":[["trait",1000]],
+"lists":[
+{"sec":"Mechanics","depth":1,"item":"Cyclone Bow","text":"Damage increase only applies to weapon skills. Other skills, like those from Cyclone Bow, are excluded."}
+],
+"facts":[
+{"box":"infobox","label":"Specialization","value":"Ranger Marksmanship (trait list)"},
+{"box":"infobox","label":"Tier","value":"Master"},
+{"box":"infobox","label":"Type","value":"Major"},
+{"box":"infobox","label":"Training cost","value":"5 Hero points"},
+{"box":"tooltip","label":"Description","value":"Ranger weapon skills deal increased strike damage. Damage is further increased for foes above the range threshold."},
+{"box":"tooltip","label":"Damage Increase","value":"10%","mode":"pve wvw"},
+{"box":"tooltip","label":"Damage Increase","value":"5%","mode":"pvp"},
+{"box":"tooltip","label":"Damage Increase above Threshold","value":"15%","mode":"pve wvw"},
+{"box":"tooltip","label":"Damage Increase above Threshold","value":"10%","mode":"pvp"},
+{"box":"tooltip","label":"Effect Range Threshold","value":"600"}
+],
+"patches":[
+{"date":"2025-02-11","text":"Increased the minimum damage bonus from 5% to 10% and increased the maximum damage bonus from 10% to 15% in WvW only."},
+{"date":"2023-06-27","text":"Increased the minimum damage bonus from 5% to 10% and increased the maximum damage bonus from 10% to 15% in PvE only."},
+{"date":"2022-11-29","text":"Fixed an issue that prevented this trait from properly affecting some skills."},
+{"date":"2021-05-11","text":"Text on many damage-increasing profession traits, runes, and sigils has been clarified to indicate whether they increase outgoing strike damage, condition damage, or all damage, as appropriate."},
+{"date":"2018-07-10","text":"This trait now affects all ranger weapon skills instead of only weapon skills that fire projectiles."},
+{"date":"2017-12-12","text":"Farsighted has been added to the game and replaced Steady Focus."}
+]
+}

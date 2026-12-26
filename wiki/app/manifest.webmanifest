@@ -1,0 +1,16 @@
+{
+  "name": "GW2 wiki copy",
+  "short_name": "GW2 wiki",
+  "description": "Items, crafting, vendors, collections and skills from the Guild Wars 2 Wiki, saved with their dates.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#a4161a",
+  "theme_color": "#a4161a",
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

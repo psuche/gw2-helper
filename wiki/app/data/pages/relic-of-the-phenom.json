@@ -1,0 +1,37 @@
+{
+"ids":[["item",104733]],
+"offers":[
+{"item":"Relic of the Phenom","qty":1,"vendor":"Heroics Notary","zone":"World vs. World","cost":"50 Testimony of Castoran Heroics + 100 Badge of Honor","notes":"Requires Guild Wars 2: Janthir Wilds and previous acquisition of this relic from the Convergence Challenge Mode-Decima: Silver achievement or the Janthir Wilds Reward Track."},
+{"item":"Relic of the Phenom","qty":1,"vendor":"League Vendor","area":"Hall of Memories | Hall of Memories","zone":"Heart of the Mists | Heart of the Mists","cost":"10 PvP League Ticket + 50 Ascended Shard of Glory","notes":"Requires Guild Wars 2: Janthir Wilds and previous acquisition of this relic from the Convergence Challenge Mode-Decima: Silver achievement or the Janthir Wilds Reward Track."},
+{"item":"Relic of the Phenom","qty":1,"vendor":"Torcall","area":"Moon Camp Covert","zone":"Lowland Shore","cost":"200 Research Note + 250 Ursus Oblige","notes":"Requires Guild Wars 2: Janthir Wilds and previous acquisition of this relic from the Convergence Challenge Mode-Decima: Silver achievement."}
+],
+"lists":[
+{"sec":"Acquisition > Contained in","depth":1,"item":"Janthir Wilds Gear Box","text":"Janthir Wilds Gear Box (choice)"},
+{"sec":"Trivia","depth":1,"item":"Manikaz","text":"Named after Manikaz, the Blood Phenom."}
+],
+"achievements":[
+{"id":116,"gid":8772,"name":"Convergence Challenge Mode—Decima: Silver","points":1,"text":"Decimate Decima.","tiers":[["Earned Silver-Rank Timing or Better for this Legendary Creature's Challenge Mode",2]],"links":[["Reward","Relic of the Phenom"],["Reward","Relic of the Phenom"]]}
+],
+"facts":[
+{"box":"infobox","label":"Type","value":"Relic"},
+{"box":"infobox","label":"Element","value":"Potence"},
+{"box":"infobox","label":"Collection","value":"Relics—Janthir Wilds Set 3"},
+{"box":"infobox","label":"Rarity","value":"Exotic"},
+{"box":"infobox","label":"Req. level","value":"60"},
+{"box":"infobox","label":"Binding","value":"Account Bound Soulbound on Use"},
+{"box":"infobox","label":"Salvage","value":"Standard, Research"},
+{"box":"infobox","label":"Value","value":"2 Silver coin"},
+{"box":"tooltip","label":"Description","value":"Upon using a cantrip or meditation skill, gain protection."},
+{"box":"tooltip","label":"Protection (3s)","value":"-33% Incoming Damage"}
+],
+"patches":[
+{"date":"2025-06-03","text":"Relic of the Phenom has been added to the game."}
+],
+"other":[
+{"id":5,"sec":"Variants","headers":["Name","Icon","Level","Rarity","Notes"],"rows":[[null,["Relic of the Phenom | Chat link: — API","","80","Legendary","Available via the Legendary Relic, but only after unlocking the equivalent exotic version."]]]}
+],
+"sections":[
+{"sec":"Acquisition > Achievements","text":"This achievement rewards items. Convergence Challenge Mode—Decima: Silver\nConvergences: Mount Balrior\n1 Janthir Wilds mastery point 2 Achievement points\nEarn silver-rank timing or better in a Convergence with challenge mode active for this legendary creature.Decimate Decima.\nReward: Relic of the Phenom\nEarned Silver-Rank Timing or Better for this Legendary Creature's Challenge Mode\n2 Achievement points"},
+{"sec":"Salvages into","text":"Primary article: Relic#Salvaging results"}
+]
+}

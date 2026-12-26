@@ -1,0 +1,2 @@
+# Exported data keeps LF, so an unchanged file stays unchanged in git
+app/data/** text eol=lf

@@ -1,0 +1,40 @@
+{
+"ids":[["skill",12509]],
+"lists":[
+{"sec":"Related traits > Marksmanship","depth":1,"item":"Wolfsong","text":"Wolfsong — Canine Beast abilities apply vulnerability and reveal nearby enemies. You deal additional increased strike damage against vulnerable enemies."},
+{"sec":"Related traits > Marksmanship","depth":1,"item":"Farsighted","text":"Farsighted — Ranger weapon skills deal increased strike damage. Damage is further increased for foes above the range threshold."},
+{"sec":"Related traits > Marksmanship","depth":1,"item":"Lead the Wind","text":"Lead the Wind — Your longbow and harpoon-gun skills pierce and recharge faster. Point-Blank Shot grants boons."},
+{"sec":"Related traits > Skirmishing","depth":1,"item":"Quick Draw","text":"Quick Draw — When swapping weapons, gain quickness. The next ranger weapon skill you use will recharge faster."},
+{"sec":"Notes","depth":1,"text":"The projectiles fly in a small arc and can actually hit targets outside of the maximum range."},
+{"sec":"Notes","depth":1,"item":"Channeled","text":"Movement does not interrupt the channeling of this skill."},
+{"sec":"Trivia","depth":1,"text":"A Guild Wars skill bears the same name as this skill."}
+],
+"facts":[
+{"box":"infobox","label":"Profession","value":"Ranger (skill list)"},
+{"box":"infobox","label":"Weapon","value":"Longbow"},
+{"box":"infobox","label":"Activ. type","value":"Channeled"},
+{"box":"tooltip","label":"Activation time","value":"2½"},
+{"box":"tooltip","label":"Recharge time","value":"8","mode":"pve"},
+{"box":"tooltip","label":"Recharge time","value":"10","mode":"pvp wvw"},
+{"box":"tooltip","label":"Description","value":"Fire multiple arrows at your foe."},
+{"box":"tooltip","label":"Damage (10x)","value":"2,310 (6.0)","mode":"pve"},
+{"box":"tooltip","label":"Damage (10x)","value":"1,060 (2.75)","mode":"pvp wvw"},
+{"box":"tooltip","label":"Vulnerability (10s)","value":"+10% Incoming Damage, +10% Incoming Condition Damage","mode":"pve"},
+{"box":"tooltip","label":"Vulnerability (6s)","value":"+10% Incoming Damage, +10% Incoming Condition Damage","mode":"pvp wvw"},
+{"box":"tooltip","label":"Combo Finisher","value":"Physical Projectile (20% chance)"},
+{"box":"tooltip","label":"Range","value":"1,500"}
+],
+"patches":[
+{"date":"2025-08-19","text":"Reduced the cooldown from 10 seconds to 8 seconds and increased the power coefficient per hit from 0.45 to 0.6 in PvE only."},
+{"date":"2024-06-25","text":"Increased the total power coefficient from 3.75 to 4.5 in PvE only."},
+{"date":"2020-02-25","text":"(Competitive split) Reduced power coefficient per strike from 0.375 to 0.275. Reduced vulnerability duration from 10 seconds to 6 seconds."},
+{"date":"2015-06-23","text":"Ranger Longbow skill range is now 1500."},
+{"date":"2015-06-23","text":"All ranger longbow skills have had their velocity increased 100%."},
+{"date":"2014-09-09","text":"Decreased casting time from 5 seconds to 2.5 seconds."},
+{"date":"2013-07-23","text":"This skill now applies vulnerability on each hit."},
+{"date":"2013-06-25","text":"Reduced the initial cast time by .4 seconds."},
+{"date":"2013-06-25","text":"Increased the arrow speed by 15%."},
+{"date":"2012-12-14","text":"Increased the velocity of arrows fired from Short Bow and Longbow skills by 30%."},
+{"date":"2012-08-28","text":"Rapid Fire has been added to the game."}
+]
+}

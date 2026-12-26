@@ -1,0 +1,28 @@
+{
+"ids":[["item",41569]],
+"recipes":[
+{"id":72,"origin":"makes","item":"Bowl of Sweet and Spicy Butternut Squash Soup","qmin":1,"qmax":1,"source":"Recipe: Bowl of Sweet and Spicy Butternut Squash Soup","type":"Soup","disc":"Chef","rating":400,"gid":7230,"ing":[["Apple",3],["Bowl of Butternut Squash Soup",1],["Pile of Pumpkin Pie Spice",2],["Ghost Pepper",4]]}
+],
+"lists":[
+{"sec":"Acquisition > Contained in","depth":1,"item":"Box of Raider's Sustenance","text":"Box of Raider's Sustenance (choice)"},
+{"sec":"Salvage results","depth":1,"item":"Exotic Extract of Nourishment","text":"Exotic Extract of Nourishment (100% chance)"},
+{"sec":"See also","depth":1,"text":"Food with similar stats:"},
+{"sec":"See also","depth":2,"item":"Plate of Spicy Moa Wings","text":"Plate of Spicy Moa Wings (1% bonus all exp, visual burping)"},
+{"sec":"See also","depth":1,"text":"Ascended food with similar stats:"},
+{"sec":"See also","depth":2,"item":"Cilantro Lime Sous-Vide Steak","text":"Cilantro Lime Sous-Vide Steak (steal life on critical hit)"},
+{"sec":"See also","depth":2,"item":"Peppercorn-Crusted Sous-Vide Steak","text":"Peppercorn-Crusted Sous-Vide Steak (incoming damage reduction)"},
+{"sec":"See also","depth":2,"item":"Mushroom Clove Sous-Vide Steak","text":"Mushroom Clove Sous-Vide Steak (condition duration reduction)"},
+{"sec":"See also","depth":2,"item":"Sous-Vide Steak with Mint-Parsley Sauce","text":"Sous-Vide Steak with Mint-Parsley Sauce (outgoing healing)"},
+{"sec":"See also","depth":2,"item":"Soy-Sesame Sous-Vide Steak","text":"Soy-Sesame Sous-Vide Steak (health gain)"}
+],
+"facts":[
+{"box":"infobox","label":"Item type","value":"Food"},
+{"box":"infobox","label":"Food type","value":"Soup"},
+{"box":"infobox","label":"Rarity","value":"Fine"},
+{"box":"infobox","label":"Req. level","value":"80"},
+{"box":"infobox","label":"Salvage","value":"Compost, Research"},
+{"box":"infobox","label":"Trading post","value":"tradable"},
+{"box":"tooltip","label":"Description","value":"Double-click to consume."},
+{"box":"tooltip","label":"Nourishment (30 m)","value":"+100 Power, +70 Ferocity, +10% Experience from Kills"}
+]
+}

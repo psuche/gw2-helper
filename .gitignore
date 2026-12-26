@@ -7,3 +7,6 @@ apikey.local.js
 
 # Python bytecode
 __pycache__/
+
+# Full wiki database with raw pages: too big for git, stays on the PC. The app reads the export in wiki/app/data instead.
+wiki/wiki.sqlite*

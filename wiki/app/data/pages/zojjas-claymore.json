@@ -1,0 +1,31 @@
+{
+"ids":[["item",46762],["item",107273],["skin",4223]],
+"recipes":[
+{"id":71,"origin":"makes","item":"Zojja's Claymore","qmin":1,"qmax":1,"source":"Recipe: Zojja's Claymore","type":"Greatsword","disc":"Weaponsmith","rating":500,"gid":7785,"ing":[["Deldrimor Steel Greatsword Blade",1],["Deldrimor Steel Greatsword Hilt",1],["Zojja's Berserker Inscription",1],["Vision Crystal",1]]}
+],
+"lists":[
+{"sec":"Acquisition > Contained in","depth":1,"item":"Chest of Central Tyrian Greatswords","text":"Chest of Central Tyrian Greatswords (choice)"},
+{"sec":"Acquisition > Contained in","depth":1,"item":"Chest of Greatswords","text":"Chest of Greatswords (choice)"},
+{"sec":"Acquisition > Contained in","depth":1,"item":"Zojja's Weapon Chest","text":"Zojja's Weapon Chest (choice)"},
+{"sec":"Notes","depth":1,"item":"Research Note","text":"Only the crafted version of this item can be salvaged for Research Notes. Stat changed items cannot be salvaged for Research Notes per the February 2026 game update."}
+],
+"facts":[
+{"box":"infobox","label":"Type","value":"Greatsword"},
+{"box":"infobox","label":"Strength","value":"1,045 – 1,155"},
+{"box":"infobox","label":"Set","value":"Zojja's weapons"},
+{"box":"infobox","label":"Skin","value":"Crimson Antique Claymore"},
+{"box":"infobox","label":"Prefix","value":"Berserker's"},
+{"box":"infobox","label":"Rarity","value":"Ascended"},
+{"box":"infobox","label":"Req. level","value":"80"},
+{"box":"infobox","label":"Binding","value":"Account Bound"},
+{"box":"infobox","label":"Salvage","value":"Ascended, Research"},
+{"box":"infobox","label":"Value","value":"1 Gold coin"},
+{"box":"tooltip","label":"Description","value":"Crafted in the style of the renowned asuran genius, Zojja."},
+{"box":"tooltip","label":"Effect","value":"+251 Power"},
+{"box":"tooltip","label":"Effect","value":"+179 Precision"},
+{"box":"tooltip","label":"Effect","value":"+179 Ferocity"},
+{"box":"tooltip","label":"Effect","value":"Upgrade component Unused Upgrade Slot, Upgrade component Unused Upgrade Slot"},
+{"box":"tooltip","label":"Effect","value":"Infusion Slot Unused Infusion Slot"},
+{"box":"tooltip","label":"Effect","value":"Infusion Slot Unused Infusion Slot"}
+]
+}

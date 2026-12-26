@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>GW2 wiki copy</title>
+<meta name="claude:search" content="A read-only browser for a small local copy of Guild Wars 2 wiki data: items, materials, recipes, vendor prices, drop sources, collections, skills and patch history. Search every page, open one to see its facts, or browse each table. Every page shows when the wiki was last edited and when it was copied. Crimson and white, made for a phone and a laptop; also called a database viewer or item lookup.">
+<meta name="description" content="Items, crafting, vendors, collections and skills from the Guild Wars 2 Wiki, saved with their dates.">
+<meta name="theme-color" content="#a4161a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;700&family=Alegreya:wght@800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+<svg viewBox="0 0 600 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path fill="#7d0d12" d="M250 214C300 150 372 128 452 116c-52-4-96 6-138 26 40-58 116-92 214-92-34-10-70-10-104-2 50-36 118-50 196-40v206z"/><path fill="#c32227" d="M430 214c26-44 70-66 126-72-26-6-50-4-74 4 28-32 72-46 128-42v110z"/></svg>
+<div><h1>GW2 wiki copy</h1><p id="stat">Loading the page list…</p><input id="q" type="search" placeholder="Search items, vendors, materials" aria-label="Search" autocomplete="off" enterkeyhint="search"></div>
+</header>
+<nav aria-label="Views"><a href="#pages">Pages</a><a href="#tables">Tables</a><a href="#status">Status</a></nav>
+<main><div id="list"></div><div id="view" aria-live="polite"></div></main>
+<footer>Text from the <a href="https://wiki.guildwars2.com/wiki/Main_Page">Guild Wars 2 Wiki</a>, shortened and rearranged. Game content belongs to ArenaNet. <a href="#status">Credits and licence</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
